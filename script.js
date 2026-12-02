@@ -69,7 +69,8 @@ const whatsappLink = document.getElementById('whatsapp-enquiry');
 const formSubmitButton = inquiryForm?.querySelector('button[type="submit"]');
 
 const options = {
-  'Research & Digital Innovation': ['Ingredient Halal Status Assessment', 'Product Halal Assessment', 'Shariah Research Question', 'Technical Ingredient Query', 'Research Methodology Course', 'Website / App Development'],
+  'Research': ['Ingredient Halal Status Assessment', 'Product Halal Assessment', 'Shariah Research Question', 'Technical Ingredient Query', 'Research Methodology Course'],
+'Digital Innovation': ['Website / App Development'],
   'Halal Training': ['Basic Halal Awareness', 'Halal Internal Auditor Training', 'Halal Lead Auditor Training', 'HACCP / ISO / GMP Training', 'Standards Orientation', 'Corporate Training'],
   'Learn Quran Online': ['Qaida Quran', 'Nazra Quran', 'Hifz Quran', 'Islamic Tarbiyah'],
   'Certification': ['Halal Certification', 'ISO Certification', 'HACCP Certification', 'GMP Certification', 'Certification Consultancy'],
