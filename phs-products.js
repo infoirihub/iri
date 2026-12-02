@@ -552,7 +552,6 @@ window.HALALRESEARCHWEB_PHS = [
   "certifier": "Gitchia Institute of Global Certification",
   "cert_no": "OIC/SMIIC1/P006/10/23",
   "expiry": "2026-11-13",
-  "hide_expiry": true,
   "intro": "Rawayet Food Industries, Rawat, Islamabad, processes, packages and distributes spices and pulses.",
   "source": "https://storage.googleapis.com/msgsndr/Ww6k6uHghan61OfsMdfi/media/68e1173b21898cb082fe5f07.pdf",
   "note": "Company-level entry from Gitchia client list."
@@ -564,7 +563,6 @@ window.HALALRESEARCHWEB_PHS = [
   "certifier": "Gitchia Institute of Global Certification",
   "cert_no": "OIC/SMIIC1/P007/10/23",
   "expiry": "2026-11-29",
-  "hide_expiry": true,
   "intro": "Shahid Dairies, Lahore, processes and packages desi ghee and butter.",
   "source": "https://storage.googleapis.com/msgsndr/Ww6k6uHghan61OfsMdfi/media/68e1173b21898cb082fe5f07.pdf",
   "note": "Company-level entry from Gitchia client list."

@@ -72,7 +72,7 @@
 </main>
 <footer><a class="brand footer-brand" href="index.html"><img class="brand-logo" src="images/logo.png" alt="Halal Research Web"></a><p>Connecting Halal knowledge, industry and standards.</p><p><a href="index.html#contact">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="sitemap.xml">Sitemap</a></p><small>© <span id="year"></span> Halal Research Web. All rights reserved.</small></footer>
 <script src="script.js"></script>
-<script src="phs-products.js?v=phs-3"></script>
+<script src="phs-products.js?v=phs-4"></script>
 <script src="e-numbers.js?v=books-462-fix1"></script>
 <script src="e-terms.js?v=terms-2"></script>
 <script>
@@ -108,11 +108,12 @@ var input=document.getElementById('phs-query'),result=document.getElementById('p
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function fmtExpiry(s){if(!s)return 'Not stated';var p=String(s).split('-');if(p.length===2)return months[+p[1]-1]+' '+p[0];if(p.length===3)return (+p[2])+' '+months[+p[1]-1]+' '+p[0];return s;}
+function isExpired(s){if(!s)return false;var p=String(s).split('-');var t=new Date();t.setHours(0,0,0,0);if(p.length===2){var y=+p[0],m=+p[1];if(!y||!m||m<1||m>12)return false;return new Date(y,m,0)<t;}if(p.length===3){var d=new Date(+p[0],+p[1]-1,+p[2]);if(isNaN(d.getTime()))return false;return d<t;}return false;}
 if(count)count.textContent=data.length+' verified records in the Pakistan database (checked 5 November 2026).';
 function show(entry){
 list.hidden=true;list.innerHTML='';
 result.hidden=false;
-result.innerHTML='<div><span class="status-badge status-Halal">'+esc(entry.status)+'</span></div><h3>'+esc(entry.product)+'</h3><p class="enumber-meta">Company: <strong>'+esc(entry.company)+'</strong></p><p class="enumber-meta">Certified by: '+esc(entry.certifier)+' (Certificate '+esc(entry.cert_no)+')</p>'+(entry.hide_expiry?'<p>':'<p class="enumber-meta">Certificate valid to: '+esc(fmtExpiry(entry.expiry))+'</p><p>')+esc(entry.intro)+'</p>'+(entry.note?'<p class="enumber-meta">'+esc(entry.note)+'</p>':'')+'<p class="enumber-meta">Source: <a href="'+esc(entry.source)+'" target="_blank" rel="noopener">View certificate / source ↗</a></p>';
+result.innerHTML='<div><span class="status-badge status-Halal">'+esc(entry.status)+'</span></div><h3>'+esc(entry.product)+'</h3><p class="enumber-meta">Company: <strong>'+esc(entry.company)+'</strong></p><p class="enumber-meta">Certified by: '+esc(entry.certifier)+' (Certificate '+esc(entry.cert_no)+')</p>'+(isExpired(entry.expiry)?'<p>':'<p class="enumber-meta">Certificate valid to: '+esc(fmtExpiry(entry.expiry))+'</p><p>')+esc(entry.intro)+'</p>'+(entry.note?'<p class="enumber-meta">'+esc(entry.note)+'</p>':'')+'<p class="enumber-meta">Source: <a href="'+esc(entry.source)+'" target="_blank" rel="noopener">View certificate / source ↗</a></p>';
 }
 form.addEventListener('submit',function(event){
 event.preventDefault();
