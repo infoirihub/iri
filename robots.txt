@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /iri/admin.html
+Disallow: /admin.html
 
-Sitemap: https://infoirihub.github.io/iri/sitemap.xml
+Sitemap: https://halalresearchweb.com/sitemap.xml
