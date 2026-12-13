@@ -360,3 +360,12 @@ footer{border-top:1px solid var(--line)}
   .dropdown-menu{position:static;box-shadow:none;border:0;padding:2px 0 2px 16px;display:none}
   .nav-dropdown.open .dropdown-menu{display:block}
 }
+
+.social-links{display:flex;gap:10px;align-items:center}
+.social-links a{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--green);background:#fff;transition:.25s}
+.social-links a svg{width:18px;height:18px;fill:currentColor}
+.social-links a:hover{background:var(--green);border-color:var(--green);color:#fff;transform:translateY(-2px)}
+.social-follow-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.social-follow{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid var(--line);border-radius:30px;background:#fff;color:var(--green);font-size:17px;font-weight:700;transition:.25s}
+.social-follow svg{width:20px;height:20px;fill:currentColor}
+.social-follow:hover{background:var(--green);border-color:var(--green);color:#fff;transform:translateY(-2px)}
