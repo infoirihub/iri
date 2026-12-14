@@ -603,3 +603,7 @@ html[lang="ur"] .button,html[lang="ur"] .nav-cta{line-height:1.9}
 html[dir="rtl"] .footer-col>a{line-height:2}
 html[dir="rtl"] .hero-service-strip b{line-height:1.9}
 html[dir="rtl"] input,html[dir="rtl"] select,html[dir="rtl"] textarea{text-align:right}
+html[lang="ar"] body{line-height:1.95}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{line-height:1.5}
+html[lang="ar"] .service-card p,html[lang="ar"] .lab-card p,html[lang="ar"] .std-card p{line-height:1.95}
+html[lang="ar"] .nav{font-size:19px}

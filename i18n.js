@@ -636,7 +636,14 @@ Object.assign(AR,{
  "Mobile food-testing laboratories listed in the PNAC active directory. Confirm scope, samples and quotation with the laboratory.": "مختبرات اختبار أغذية متنقلة مدرجة في دليل PNAC النشط. أكّد النطاق والعينات وعرض السعر مع المختبر."
 });
 
-var DICTS={ur:UR,ar:AR};
+
+Object.assign(AR,{
+"Pakistan":"باكستان","Malaysia":"ماليزيا","United Arab Emirates":"الإمارات العربية المتحدة","Saudi Arabia":"المملكة العربية السعودية","UAE":"الإمارات","OIC / SMIIC":"منظمة التعاون الإسلامي / SMIIC","GCC / GSO":"مجلس التعاون الخليجي / GSO","ISO / IEC":"ISO / IEC",
+"PCSIR Laboratories Complex, Karachi":"مجمع مختبرات PCSIR، كراتشي","National Metrology Institute of Pakistan (NMIP)":"المعهد الوطني للقياس في باكستان (NMIP)","Qarshi Research International (Pvt.) Ltd.":"قرشي ريسيرش إنترناشيونال","PCSIR Laboratories Complex, Peshawar":"مجمع مختبرات PCSIR، بيشاور","Food & Biotechnology Research Centre (FBRC), PCSIR":"مركز أبحاث الغذاء والتقنية الحيوية (FBRC)، PCSIR","Industrial Analytical Centre, ICCBS University of Karachi":"المركز التحليلي الصناعي، ICCBS جامعة كراتشي","SGS Agricultural, Food & Life Lab":"مختبر SGS للزراعة والغذاء وعلوم الحياة","Intertek Pakistan Analytical Lab":"مختبر إنترتك باكستان التحليلي","TTI Testing Laboratories":"مختبرات TTI للفحص","Applied Chemistry Research Centre (ACRC), PCSIR":"مركز أبحاث الكيمياء التطبيقية (ACRC)، PCSIR","DESTO Food Testing Laboratory":"مختبر DESTO لفحص الغذاء","Fish Quality Control Laboratories":"مختبرات مراقبة جودة الأسماك","Mobile Food Laboratories, Punjab Food Authority":"المختبرات الغذائية المتنقلة، هيئة غذاء البنجاب","District Food Laboratory, Punjab Food Authority":"مختبر الغذاء المحلي، هيئة غذاء البنجاب","Drug, Water & Food Testing Laboratory":"مختبر فحص الأدوية والمياه والغذاء","SGS Chemical, Environmental & Microbiological Laboratory":"مختبر SGS الكيميائي والبيئي والميكروبيولوجي","TARA Pesticide & Fertilizer Testing Laboratory":"مختبر TARA لفحص المبيدات والأسمدة","Toxicity & GMO Testing Laboratories, NIBGE":"مختبرات فحص السمية والكائنات المعدلة وراثياً، NIBGE",
+"Enter an E number, e.g. E471":"أدخل رقم E، مثل E471","Enter product or brand name":"أدخل اسم المنتج أو العلامة التجارية","Search a term, e.g. emulsifier":"ابحث عن مصطلح، مثل مستحلب","Follow Halal Research Web":"تابع موقع أبحاث الحلال","Halal":"حلال","Haram":"حرام","Mashbooh":"مشبوه","Doubtful":"مشبوه","Not found":"غير موجود","Search":"بحث","Terms Explained":"شرح المصطلحات","Find E Number":"ابحث عن رقم E","Find PHS":"ابحث عن حالة الحلال","Ask Fatwa":"اطلب فتوى","Learn Research Methodology":"تعلّم منهجية البحث"
+});
+
+var DICTS={ar:AR};
 var originals=new WeakMap();
 function translateNode(node,dict){
   if(node.nodeType===3){
@@ -678,7 +685,7 @@ document.addEventListener('DOMContentLoaded',function(){
   });
   var saved='en';
   try{saved=localStorage.getItem('hrw-lang')||'en';}catch(e){}
-  if(saved!=='en')apply(saved);
+  if(saved==='ar')apply(saved);
   var timer=null;
   new MutationObserver(function(){
     if(current==='en')return;
