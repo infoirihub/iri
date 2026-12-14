@@ -384,3 +384,13 @@ footer{border-top:1px solid var(--line)}
 .card-photo .art-caption{left:14px;bottom:14px;background:#063f34d9;color:#fff;padding:6px 12px;border-radius:20px}
 @media(max-width:640px){.service-track .service-card{flex-basis:300px}}
 @media(prefers-reduced-motion:reduce){.service-marquee{overflow-x:auto}.service-track{animation:none}}
+.departments{padding-top:70px;padding-bottom:70px}
+.service-track .service-card{flex-basis:320px}
+.service-track .card-photo{height:150px}
+.service-track .card-content{padding:18px 20px 20px}
+.service-track .card-number{font-size:16px}
+.service-track .card-content h3{font-size:20px;margin:5px 0 6px}
+.service-track .card-content p,.service-track .card-content li{font-size:16px;line-height:1.6}
+.service-track .card-content ul{margin:10px 0 14px}
+.service-track .text-link{font-size:16px;padding-top:12px}
+@media(max-width:640px){.service-track .service-card{flex-basis:280px}.service-track .card-photo{height:135px}}
