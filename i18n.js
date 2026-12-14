@@ -657,6 +657,9 @@ Object.assign(AR,{
 
 Object.assign(AR,{"01 / NATIONAL":"01 / وطنية","02 / NATIONAL":"02 / وطنية","03 / NATIONAL AUTHORITY":"03 / هيئة وطنية","04 / NATIONAL":"04 / وطنية","05 / INTERGOVERNMENTAL":"05 / بين الحكومات","06 / REGIONAL":"06 / إقليمية","07 / INTERNATIONAL":"07 / دولية"});
 
+
+Object.assign(AR,{"Halal":"","Research &":"أبحاث","Web":"الحلال"});
+
 var DICTS={ar:AR};
 var originals=new WeakMap();
 function translateNode(node,dict){
@@ -665,12 +668,12 @@ function translateNode(node,dict){
     if(!trim)return;
     if(!originals.has(node))originals.set(node,trim);
     var key=originals.get(node);
-    var out=dict&&dict[key];
+    var out=dict&&Object.prototype.hasOwnProperty.call(dict,key)?dict[key]:null;
     if(!out&&dict){var m=key.match(/^(\d+) listed standards$/);if(m)out=m[1]+(dict===UR?' درج معیارات':' مواصفة مدرجة');
       m=key.match(/^Showing (\d+) of (\d+) listed laboratories$/);if(m)out='عرض '+m[1]+' من '+m[2]+' مختبراً مدرجاً';
       m=key.match(/^(\d+) standards shown across (\d+) organisations$/);if(m)out='عرض '+m[1]+' مواصفة عبر '+m[2]+' منظمات';
       m=key.match(/^Showing (\d+) of (\d+) laboratories$/);if(m)out=dict===UR?(m[2]+' میں سے '+m[1]+' لیبارٹریز دکھائی جا رہی ہیں'):('عرض '+m[1]+' من '+m[2]+' مختبراً');}
-    if(out)node.nodeValue=raw.replace(trim,out);
+    if(out!==null&&out!==undefined)node.nodeValue=raw.replace(trim,out);
     else node.nodeValue=raw.replace(trim,key);
     return;
   }
