@@ -481,3 +481,13 @@ footer{border-top:1px solid var(--line)}
 .std-flag img{height:96px}
 .std-flag .art-caption{left:14px;bottom:10px;font-size:14px;letter-spacing:1.6px;background:rgba(255,255,255,.94);padding:4px 11px;border-radius:20px;box-shadow:0 4px 14px rgba(6,63,52,.16)}
 .footer-contact a{white-space:nowrap}
+.enquiry-icon-card{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:580px;margin:6px auto 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:36px 34px 32px;cursor:pointer;font:inherit;text-align:center;box-shadow:0 14px 38px rgba(6,63,52,.08);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.enquiry-icon-card:hover{transform:translateY(-3px);border-color:#c8d9ce;box-shadow:0 20px 46px rgba(6,63,52,.13)}
+.enquiry-icon{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:linear-gradient(150deg,#075744,#00572C);color:#fff;box-shadow:0 0 0 6px #eef4ef,0 0 0 8px #CDA44E}
+.enquiry-icon svg{width:42px;height:42px}
+.enquiry-headline{font-size:29px;font-weight:800;color:var(--deep);margin-top:8px}
+.enquiry-sub{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:440px}
+.enquiry-cta{margin-top:8px;background:#00572C;color:#fff;font-weight:700;font-size:16.5px;padding:12px 26px;border-radius:30px}
+.enquiry-wrap{position:relative}
+.enquiry-close{position:absolute;top:-46px;right:2px;background:none;border:0;color:#075744;font:700 15.5px 'DM Sans',sans-serif;cursor:pointer;padding:6px 4px}
+.enquiry-close:hover{text-decoration:underline}

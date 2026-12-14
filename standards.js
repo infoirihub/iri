@@ -164,6 +164,7 @@ const standardsCatalog=[
    if(service){const val='Training on '+btn.dataset.standard;let opt=[...service.options].find(o=>o.value===val||o.textContent===val);if(!opt){opt=document.createElement('option');opt.value=val;opt.textContent=val;service.appendChild(opt);}service.value=val;}
    if(std){let opt=[...std.options].find(o=>o.value===btn.dataset.standard);if(!opt){opt=document.createElement('option');opt.value=btn.dataset.standard;opt.textContent=btn.dataset.standard;std.appendChild(opt);}std.value=btn.dataset.standard;}
    const msg=document.querySelector('[name="message"]');if(msg)msg.value='I would like to receive training on '+btn.dataset.standard+' '+btn.dataset.standardTitle+'. Please share the course outline, delivery format, duration and fee.';
+   if(window.openEnquiryForm)window.openEnquiryForm();
    document.getElementById('contact').scrollIntoView({behavior:'smooth'});
    const feedback=document.getElementById('form-feedback');if(feedback)feedback.textContent='Your selected standard and training request have been added to the enquiry form. Please complete your contact details and submit.';
   }));

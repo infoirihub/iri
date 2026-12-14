@@ -343,3 +343,29 @@ if (inquiryForm) {
   render(active);
   start();
 })();
+
+/* Enquiry form opens from its icon card; auto-opens for preselected requests. */
+(function () {
+  const openBtn = document.getElementById('enquiry-open');
+  const wrap = document.getElementById('enquiry-wrap');
+  const closeBtn = document.getElementById('enquiry-close');
+  if (!openBtn || !wrap) return;
+  function openForm() {
+    wrap.hidden = false;
+    openBtn.hidden = true;
+    openBtn.setAttribute('aria-expanded', 'true');
+  }
+  function closeForm() {
+    wrap.hidden = true;
+    openBtn.hidden = false;
+    openBtn.setAttribute('aria-expanded', 'false');
+  }
+  window.openEnquiryForm = openForm;
+  openBtn.addEventListener('click', openForm);
+  if (closeBtn) closeBtn.addEventListener('click', closeForm);
+  const params = new URLSearchParams(location.search);
+  if (params.get('dept') || params.get('lab') || location.hash === '#contact') openForm();
+  document.querySelectorAll('a[href*="#contact"], [data-department], [data-lab-enquiry]').forEach(link => {
+    link.addEventListener('click', openForm);
+  });
+})();
