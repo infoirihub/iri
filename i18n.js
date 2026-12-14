@@ -654,6 +654,9 @@ Object.assign(AR,{
 "NATIONAL":"وطنية","NATIONAL AUTHORITY":"هيئة وطنية","INTERGOVERNMENTAL":"بين الحكومات","REGIONAL":"إقليمية","INTERNATIONAL":"دولية","United Arab Emirates (UAE)":"الإمارات العربية المتحدة","Contact ↗":"اتصل بنا ↗","Halal":"حلال","Research Web":"أبحاث الحلال","QURAN • SUNNAH • RESEARCH • DIGITAL INNOVATION":"القرآن • السنة • البحث • الابتكار الرقمي"
 });
 
+
+Object.assign(AR,{"01 / NATIONAL":"01 / وطنية","02 / NATIONAL":"02 / وطنية","03 / NATIONAL AUTHORITY":"03 / هيئة وطنية","04 / NATIONAL":"04 / وطنية","05 / INTERGOVERNMENTAL":"05 / بين الحكومات","06 / REGIONAL":"06 / إقليمية","07 / INTERNATIONAL":"07 / دولية"});
+
 var DICTS={ar:AR};
 var originals=new WeakMap();
 function translateNode(node,dict){
