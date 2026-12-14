@@ -225,7 +225,8 @@ if (inquiryForm) {
   const grid = document.getElementById('lab-grid');
   if (!grid || !search || !city || !test) return;
 
-  const cards = [...grid.querySelectorAll('.lab-card')];
+  const cards = [...grid.querySelectorAll('.lab-card:not(.lab-card-dup)')];
+  const marquee = document.getElementById('lab-marquee');
   const count = document.getElementById('lab-result-count');
   const empty = document.getElementById('lab-empty');
 
@@ -234,6 +235,7 @@ if (inquiryForm) {
     const selectedCity = city.value.toLowerCase();
     const selectedTest = test.value.toLowerCase();
     let shown = 0;
+    if (marquee) marquee.classList.toggle('lab-filtering', Boolean(query || selectedCity || selectedTest));
 
     cards.forEach(card => {
       const matchesText = !query || card.textContent.toLowerCase().includes(query);
