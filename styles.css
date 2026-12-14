@@ -515,3 +515,24 @@ footer{border-top:1px solid var(--line)}
 .steps>div{padding-bottom:16px}
 .steps small{margin-top:5px;line-height:1.55}
 @media(max-width:900px){.journey{padding:40px 6%;gap:28px}}
+.section{padding:56px 7%}
+.departments{padding-top:56px;padding-bottom:56px}
+.section-heading{margin-bottom:26px;gap:44px}
+.intro-grid{gap:44px}
+.intro-grid p,.section-heading>p{line-height:1.65}
+.mission-vision-grid{margin-top:30px;gap:20px}
+.mission-vision-card{padding:26px 28px}
+.lab-intro-strip{padding:18px 22px;margin:0 0 20px}
+.lab-filters{margin:18px 0 12px}
+.lab-filters input,.lab-filters select{padding:11px 12px;font-size:16px;margin-top:6px}
+.lab-results-meta{margin:0 0 12px}
+.lab-note{margin-top:18px;padding:14px 18px;line-height:1.65}
+.lab-cta{margin-top:20px;padding:22px 26px}
+.standards-intro{padding:17px 22px;margin:0 0 18px}
+.standards-tools{margin:18px 0 12px}
+.standards-tools input{padding:11px 12px;font-size:16px;margin-top:6px}
+.standards-note{margin-top:14px;line-height:1.65}
+.hero-carousel{padding-top:40px;padding-bottom:96px;min-height:0}
+.hero-art{min-height:300px}
+@media(max-width:900px){.section{padding:44px 6%}.departments{padding-top:44px;padding-bottom:44px}.hero-carousel{padding-top:32px}}
+@media(max-width:640px){.hero-art{min-height:190px}.mission-vision-card{padding:22px}}
