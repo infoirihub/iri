@@ -12,7 +12,7 @@ var UR={
 "WHO WE ARE":"ہم کون ہیں","A bridge between":"حلال علم اور","Halal knowledge":"صنعتی عمل","and industry practice.":"کے درمیان ایک پل۔","Halal Research Web helps people and organisations find clear answers, practical learning, product testing and reliable guidance across the Halal food industry. We combine Shariah insight, technical knowledge and recognised standards.":"حلال ریسرچ ویب لوگوں اور اداروں کو حلال فوڈ انڈسٹری میں واضح جوابات، عملی تعلیم، پروڈکٹ ٹیسٹنگ اور قابل اعتماد رہنمائی فراہم کرتی ہے۔ ہم شرعی بصیرت، تکنیکی علم اور مسلمہ معیارات کو یکجا کرتے ہیں۔",
 "OUR MISSION":"ہمارا مشن","Making Halal knowledge practical and accessible.":"حلال علم کو عملی اور قابل رسائی بنانا۔","We connect Shariah guidance, scientific insight and recognised standards through research, training and trusted services.":"ہم تحقیق، ٹریننگ اور قابل اعتماد خدمات کے ذریعے شرعی رہنمائی، سائنسی بصیرت اور مسلمہ معیارات کو جوڑتے ہیں۔",
 "OUR VISION":"ہمارا وژن","Building a more trusted Halal industry.":"زیادہ قابل اعتماد حلال انڈسٹری کی تعمیر۔","We help people and organisations strengthen integrity, quality and responsible Halal practice.":"ہم لوگوں اور اداروں کو دیانت، معیار اور ذمہ دارانہ حلال عمل مضبوط کرنے میں مدد دیتے ہیں۔",
-"OUR SERVICES":"ہماری خدمات","Expertise for every":"آپ کے کام کے","stage of your work.":"ہر مرحلے کے لیے مہارت۔","Explore our core services and connect with the right expertise for your requirement.":"ہماری بنیادی خدمات دیکھیں اور اپنی ضرورت کے مطابق درست ماہرین سے رابطہ کریں۔",
+"OUR SERVICES":"ہماری خدمات","Expertise for every":"آپ کے کام کے","stage of your work.":"ہر مرحلے کے لیے مہارت۔","Explore our core services and connect with the right expertise for your requirement.":"ہماری بنیادی خدمات دیکھیں اور اپنی ضرورت کے مطابق متعلقہ ماہرین سے رابطہ کریں۔",
 "Evidence-based answers on ingredients, additives and contemporary Halal questions, with structured research training for the Halal community.":"اجزاء، اضافی مادوں اور عصری حلال مسائل پر دلائل پر مبنی جوابات، حلال کمیونٹی کے لیے منظم تحقیقی تربیت کے ساتھ۔","Explore research":"تحقیق دیکھیں",
 "Website development and mobile app services for Halal businesses and institutions, built around your audience.":"حلال کاروباروں اور اداروں کے لیے ویب سائٹ اور موبائل ایپ خدمات، آپ کے سامعین کے مطابق۔","Explore digital innovation":"ڈیجیٹل جدت دیکھیں",
 "Halal Training":"حلال ٹریننگ","Build knowledge and competence, from basic awareness to advanced professional programmes.":"بنیادی آگاہی سے اعلیٰ پیشہ ورانہ پروگراموں تک علم اور مہارت حاصل کریں۔","Explore training":"ٹریننگ دیکھیں",
@@ -30,7 +30,7 @@ var UR={
 "STANDARDS DIRECTORY":"معیارات کی ڈائریکٹری","Explore Halal and supporting standards":"حلال اور معاون معیارات","by country or organisation.":"ملک یا ادارے کے مطابق دیکھیں۔","Select a country or standards organisation to view its relevant standards. Choose any standard to request professional training on that specific framework. The directory lists 45 Halal standards and 70 supporting ISO/IEC standards.":"متعلقہ معیارات دیکھنے کے لیے ملک یا معیارات کا ادارہ منتخب کریں۔ کسی بھی معیار پر پیشہ ورانہ ٹریننگ کی درخواست کے لیے اسے منتخب کریں۔ ڈائریکٹری میں 45 حلال معیارات اور 70 معاون آئی ایس او/آئی ای سی معیارات درج ہیں۔",
 "A structured reference and training directory":"منظم حوالہ اور ٹریننگ ڈائریکٹری","Catalogue entries are grouped by issuing body. Edition, adoption and applicability can vary by market; confirm the current official edition before implementation.":"اندراجات جاری کرنے والے ادارے کے مطابق گروپ کیے گئے ہیں۔ ایڈیشن، نفاذ اور اطلاق مارکیٹ کے مطابق مختلف ہو سکتا ہے؛ عمل سے پہلے موجودہ سرکاری ایڈیشن کی تصدیق کریں۔","Search standards":"معیارات تلاش کریں","Browse by country or organisation":"ملک یا ادارے کے مطابق دیکھیں",
 "HOW WE WORK":"ہم کیسے کام کرتے ہیں","Clear guidance.":"واضح رہنمائی۔","Step by step.":"قدم بہ قدم۔","Tell us what you need. We will pass your enquiry to the relevant team and outline the next steps. We aim to reply within 2 working days.":"ہمیں بتائیں آپ کو کیا چاہیے۔ ہم آپ کی درخواست متعلقہ ٹیم تک پہنچائیں گے اور اگلے مراحل بتائیں گے۔ ہماری کوشش ہے کہ 2 کاروباری دنوں میں جواب دیں۔","Start an enquiry":"درخواست شروع کریں",
-"Share your requirement":"اپنی ضرورت بتائیں","Choose a service and describe your goal.":"خدمت منتخب کریں اور اپنا مقصد بیان کریں۔","Connect with the right team":"درست ٹیم سے رابطہ","Your enquiry is routed to the relevant specialists.":"آپ کی درخواست متعلقہ ماہرین تک پہنچائی جاتی ہے۔","Agree on next steps":"اگلے مراحل پر اتفاق","Receive guidance on scope, documents and process.":"دائرہ کار، دستاویزات اور طریقہ کار پر رہنمائی حاصل کریں۔",
+"Share your requirement":"اپنی ضرورت بتائیں","Choose a service and describe your goal.":"خدمت منتخب کریں اور اپنا مقصد بیان کریں۔","Connect with the right team":"متعلقہ ٹیم سے رابطہ","Your enquiry is routed to the relevant specialists.":"آپ کی درخواست متعلقہ ماہرین تک پہنچائی جاتی ہے۔","Agree on next steps":"اگلے مراحل پر اتفاق","Receive guidance on scope, documents and process.":"دائرہ کار، دستاویزات اور طریقہ کار پر رہنمائی حاصل کریں۔",
 "LET'S CONNECT":"رابطہ کریں","How can we":"ہم آپ کی کیا","help you?":"مدد کر سکتے ہیں؟","Send your request to Halal Research Web by email or WhatsApp. We will review it and contact the relevant standards body or institution on your behalf when needed.":"اپنی درخواست ای میل یا واٹس ایپ کے ذریعے حلال ریسرچ ویب کو بھیجیں۔ ہم جائزہ لیں گے اور ضرورت پڑنے پر آپ کی طرف سے متعلقہ ادارے سے رابطہ کریں گے۔",
 "Send an enquiry":"درخواست بھیجیں","Tell us your requirement. We review every request and reply by email or WhatsApp.":"اپنی ضرورت بتائیں۔ ہم ہر درخواست کا جائزہ لیتے ہیں اور ای میل یا واٹس ایپ پر جواب دیتے ہیں۔","Open enquiry form":"درخواست فارم کھولیں","Close form ×":"فارم بند کریں ×",
 "Full name":"پورا نام","Work email":"ای میل","Company / organisation":"کمپنی / ادارہ","Phone / WhatsApp":"فون / واٹس ایپ","Product / sample name":"پروڈکٹ / نمونے کا نام","Preferred city":"پسندیدہ شہر","Choose your preferred laboratory":"اپنی پسندیدہ لیبارٹری منتخب کریں","Select a laboratory":"لیبارٹری منتخب کریں","Other / Please help me select a suitable laboratory":"دیگر / مناسب لیبارٹری منتخب کرنے میں مدد کریں",
@@ -680,9 +680,9 @@ Object.assign(UR,{
 "01 / NATIONAL":"01 / قومی","02 / NATIONAL":"02 / قومی","03 / NATIONAL AUTHORITY":"03 / قومی ادارہ","04 / NATIONAL":"04 / قومی","05 / INTERGOVERNMENTAL":"05 / بین الحکومتی","06 / REGIONAL":"06 / علاقائی","07 / INTERNATIONAL":"07 / بین الاقوامی",
 "NATIONAL":"قومی","NATIONAL AUTHORITY":"قومی ادارہ","INTERGOVERNMENTAL":"بین الحکومتی","REGIONAL":"علاقائی","INTERNATIONAL":"بین الاقوامی","United Arab Emirates (UAE)":"متحدہ عرب امارات","Contact ↗":"رابطہ ↗",
 "e.g. microbiology, Karachi...":"مثلاً مائیکرو بائیولوجی، کراچی...","Search by code, title, country or topic":"کوڈ، عنوان، ملک یا موضوع سے تلاش کریں","Company name (optional)":"کمپنی کا نام (اختیاری)","Please describe your question or project...":"اپنا سوال یا منصوبہ بیان کریں...","Your full name":"آپ کا پورا نام","e.g. Chocolate":"مثلاً چاکلیٹ","e.g. Karachi, Lahore, Islamabad":"مثلاً کراچی، لاہور، اسلام آباد","e.g. chocolate ingredient composition, gelatin source, species identification, alcohol, additives":"مثلاً چاکلیٹ کے اجزا، جیلیٹن کا ماخذ، نوع کی شناخت، الکحل، اضافی اجزا",
-"Directory:":"ڈائریکٹری:","the 18 cards below cover the laboratories in this directory. Six more laboratories in the":"نیچے دیے گئے 18 کارڈز اس ڈائریکٹری کی لیبارٹریوں پر مشتمل ہیں۔ مزید چھ لیبارٹریاں","enquiry form below":"نیچے دیے گئے استفسار فارم","are internal corporate quality-control facilities; we are confirming whether they accept external samples.":"میں کمپنیوں کی اندرونی کوالٹی کنٹرول سہولتیں ہیں؛ ہم تصدیق کر رہے ہیں کہ آیا وہ بیرونی نمونے قبول کرتی ہیں۔",
+"Directory:":"ڈائریکٹری:","the 18 cards below cover the laboratories in this directory. Six more laboratories in the":"نیچے دیے گئے 18 کارڈز اس ڈائریکٹری میں شامل لیبارٹریاں ہیں۔ مزید چھ لیبارٹریاں","enquiry form below":"نیچے دیے گئے استفسار فارم","are internal corporate quality-control facilities; we are confirming whether they accept external samples.":"میں کمپنیوں کی اندرونی کوالٹی کنٹرول سہولتیں ہیں؛ ہم تصدیق کر رہے ہیں کہ آیا وہ بیرونی نمونے قبول کرتی ہیں۔",
 "This is an initial directory. It does not list every Pakistani laboratory, and not every lab can perform every Halal-related test. PNAC accreditation applies to a laboratory's defined scope and methods; confirm current accreditation, the exact analyte and method, sample acceptance, turnaround time and quotation directly with the lab before sending samples. Halal Research Web helps you find and contact a laboratory; testing, reports and technical decisions remain the responsibility of the selected laboratory.":"یہ ابتدائی ڈائریکٹری ہے۔ اس میں پاکستان کی ہر لیبارٹری شامل نہیں، اور ہر لیبارٹری حلال سے متعلق ہر ٹیسٹ نہیں کر سکتی۔ PNAC کی منظوری لیبارٹری کے مقررہ دائرے اور طریقوں پر لاگو ہوتی ہے؛ نمونے بھیجنے سے پہلے موجودہ منظوری، درست مادہ اور طریقہ، نمونوں کی قبولیت، وقت اور قیمت براہ راست لیبارٹری سے تصدیق کر لیں۔ حلال ریسرچ ویب آپ کو لیبارٹری تلاش کرنے اور اس سے رابطے میں مدد دیتا ہے؛ ٹیسٹنگ، رپورٹس اور تکنیکی فیصلے منتخب لیبارٹری کی ذمہ داری ہیں۔",
-"Tell us the product and the parameter you want to verify, for example species identification, gelatin source, alcohol, additives, microbiological safety or contaminants. For laboratory testing enquiries, you can also reach Halal Research Web on WhatsApp at":"ہمیں پروڈکٹ اور وہ پیمانہ بتائیں جس کی تصدیق چاہیے، مثلاً نوع کی شناخت، جیلیٹن کا ماخذ، الکحل، اضافی اجزا، مائیکرو بائیولوجیکل حفاظت یا آلودگیاں۔ لیبارٹری ٹیسٹنگ کے استفسار کے لیے آپ حلال ریسرچ ویب سے واٹس ایپ پر بھی رابطہ کر سکتے ہیں",
+"Tell us the product and the parameter you want to verify, for example species identification, gelatin source, alcohol, additives, microbiological safety or contaminants. For laboratory testing enquiries, you can also reach Halal Research Web on WhatsApp at":"ہمیں پروڈکٹ اور وہ چیز بتائیں جس کی تصدیق چاہیے، مثلاً نوع کی شناخت، جیلیٹن کا ماخذ، الکحل، اضافی اجزا، مائیکرو بائیولوجیکل حفاظت یا آلودگیاں۔ لیبارٹری ٹیسٹنگ کے استفسار کے لیے آپ حلال ریسرچ ویب سے واٹس ایپ پر بھی رابطہ کر سکتے ہیں",
 "Important: This directory is a curated starting point. It does not list every national regulation, adopted standard or current edition. ISO management-system and conformity-assessment standards are generally not Halal-specific; they support management, testing, inspection and certification activities. Training requests are reviewed before confirmation.":"اہم: یہ ڈائریکٹری ایک منتخب آغاز ہے۔ اس میں ہر قومی ضابطہ، منظور شدہ معیار یا موجودہ ایڈیشن شامل نہیں۔ ISO کے انتظامی نظام اور مطابقت کی جانچ کے معیارات عموماً حلال کے لیے مخصوص نہیں؛ وہ انتظام، ٹیسٹنگ، معائنہ اور سرٹیفیکیشن کی سرگرمیوں کی معاونت کرتے ہیں۔ تربیتی درخواستوں کا جائزہ تصدیق سے پہلے لیا جاتا ہے۔",
 "Pakistan Standards and Quality Control Authority (PSQCA)":"پاکستان اسٹینڈرڈز اینڈ کوالٹی کنٹرول اتھارٹی (PSQCA)",
 "Department of Standards Malaysia (JSM) / MySOL":"محکمہ معیارات ملائیشیا (JSM) / MySOL",
@@ -695,6 +695,9 @@ Object.assign(UR,{
 "WhatsApp +923093873692":"واٹس ایپ +923093873692","Research & Web":"ریسرچ اور ویب","Explore Research & Web":"ریسرچ اور ویب دیکھیں","01 Research & Web":"01 ریسرچ اور ویب"
 });
 
+
+Object.assign(UR,{"Pakistan":"پاکستان","Malaysia":"ملائیشیا","Saudi Arabia":"سعودی عرب"});
+
 var DICTS={ur:UR,ar:AR};
 var originals=new WeakMap();
 function translateNode(node,dict){
@@ -702,14 +705,16 @@ function translateNode(node,dict){
     var raw=node.nodeValue,trim=raw.trim();
     if(!trim)return;
     if(!originals.has(node))originals.set(node,trim);
+    if(!node.__hrwRaw)node.__hrwRaw=raw;
     var key=originals.get(node);
     var out=dict&&Object.prototype.hasOwnProperty.call(dict,key)?dict[key]:null;
-    if(!out&&dict){var m=key.match(/^(\d+) listed standards$/);if(m)out=m[1]+(dict===UR?' درج معیارات':' مواصفة مدرجة');
+    if(!out&&dict){var m=key.match(/^(\d+) listed standards$/);if(m)out=m[1]+(dict===UR?' درج شدہ معیارات':' مواصفة مدرجة');
       m=key.match(/^Showing (\d+) of (\d+) listed laboratories$/);if(m)out=(current==='ur')?m[2]+' میں سے '+m[1]+' لیبارٹریاں دکھائی جا رہی ہیں':'عرض '+m[1]+' من '+m[2]+' مختبراً مدرجاً';
       m=key.match(/^(\d+) standards shown across (\d+) organisations$/);if(m)out=(current==='ur')?m[2]+' اداروں کے '+m[1]+' معیارات دکھائے جا رہے ہیں':'عرض '+m[1]+' مواصفة عبر '+m[2]+' منظمات';
       m=key.match(/^Showing (\d+) of (\d+) laboratories$/);if(m)out=dict===UR?(m[2]+' میں سے '+m[1]+' لیبارٹریز دکھائی جا رہی ہیں'):('عرض '+m[1]+' من '+m[2]+' مختبراً');}
-    if(out!==null&&out!==undefined)node.nodeValue=raw.replace(trim,out);
-    else node.nodeValue=raw.replace(trim,key);
+    var base=node.__hrwRaw||raw;
+    if(out!==null&&out!==undefined)node.nodeValue=base.replace(trim,out);
+    else node.nodeValue=base.replace(trim,key);
     return;
   }
   if(node.nodeType!==1)return;
@@ -741,7 +746,7 @@ document.addEventListener('DOMContentLoaded',function(){
   });
   var saved='en';
   try{saved=localStorage.getItem('hrw-lang')||'en';}catch(e){}
-  if(saved==='ar')apply(saved);
+  if(saved==='ar'||saved==='ur')apply(saved);
   var timer=null;
   new MutationObserver(function(){
     if(current==='en')return;
