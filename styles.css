@@ -508,3 +508,4 @@ footer{border-top:1px solid var(--line)}
 .contact-intro{margin-top:16px;font-size:17.5px;max-width:520px}
 .contact-open .contact-layout{grid-template-columns:1fr}
 @media(max-width:1100px){.contact-layout{grid-template-columns:1fr;gap:22px}.contact-intro{margin-left:auto;margin-right:auto}}
+.inquiry-form .button.primary.submit{margin-right:12px}
