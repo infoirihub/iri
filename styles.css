@@ -370,3 +370,17 @@ footer{border-top:1px solid var(--line)}
 .social-follow svg{width:20px;height:20px;fill:currentColor}
 .social-follow:hover{background:var(--green);border-color:var(--green);color:#fff;transform:translateY(-2px)}
 .social-links a svg[fill="none"],.social-follow svg[fill="none"]{fill:none}
+
+.service-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.service-track{display:flex;gap:22px;width:max-content;padding:6px 2px 14px;animation:service-scroll 55s linear infinite}
+.service-marquee:hover .service-track,.service-marquee:focus-within .service-track{animation-play-state:paused}
+@keyframes service-scroll{to{transform:translateX(calc(-50% - 11px))}}
+.service-track .service-card{flex:0 0 340px;display:flex;flex-direction:column}
+.service-track .card-content{display:flex;flex-direction:column;flex:1}
+.service-track .text-link{margin-top:auto}
+.card-photo{position:relative;height:210px;overflow:hidden}
+.card-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.service-card:hover .card-photo img{transform:scale(1.06)}
+.card-photo .art-caption{left:14px;bottom:14px;background:#063f34d9;color:#fff;padding:6px 12px;border-radius:20px}
+@media(max-width:640px){.service-track .service-card{flex-basis:300px}}
+@media(prefers-reduced-motion:reduce){.service-marquee{overflow-x:auto}.service-track{animation:none}}
