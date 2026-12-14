@@ -394,3 +394,6 @@ footer{border-top:1px solid var(--line)}
 .service-track .card-content ul{margin:10px 0 14px}
 .service-track .text-link{font-size:16px;padding-top:12px}
 @media(max-width:640px){.service-track .service-card{flex-basis:280px}.service-track .card-photo{height:135px}}
+.service-track .card-content{padding:16px 20px 18px}
+.service-track .card-content p{line-height:1.55;margin:0}
+.service-track .text-link{margin-top:auto}
