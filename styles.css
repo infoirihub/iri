@@ -536,3 +536,16 @@ footer{border-top:1px solid var(--line)}
 .hero-art{min-height:300px}
 @media(max-width:900px){.section{padding:44px 6%}.departments{padding-top:44px;padding-bottom:44px}.hero-carousel{padding-top:32px}}
 @media(max-width:640px){.hero-art{min-height:190px}.mission-vision-card{padding:22px}}
+.site-footer{display:block;padding:48px 7% 0;background:#fbfcf9;border-top:3px solid #CDA44E}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1.3fr;gap:44px;align-items:start}
+.footer-brand-col p{font-size:16.5px;line-height:1.65;color:var(--muted);margin:14px 0 18px;max-width:320px}
+.footer-col h3{font-size:17px;letter-spacing:1.6px;text-transform:uppercase;color:var(--deep);margin:4px 0 16px}
+.footer-col>a{display:block;font-size:16.5px;color:#476357;text-decoration:none;padding:5px 0;white-space:nowrap}
+.footer-col>a:hover{color:#00572C;text-decoration:underline}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:38px;padding:18px 0 22px}
+.footer-bottom small{font-size:15.5px;color:var(--muted)}
+.footer-bottom p{margin:0;font-size:15.5px;color:var(--muted)}
+.footer-bottom a{color:#476357;text-decoration:none;font-weight:700}
+.footer-bottom a:hover{text-decoration:underline}
+@media(max-width:1000px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:560px){.footer-grid{grid-template-columns:1fr;gap:26px}.site-footer{padding:40px 6% 0}}
