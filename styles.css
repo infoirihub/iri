@@ -455,3 +455,22 @@ footer{border-top:1px solid var(--line)}
 .std-flag img{object-fit:contain;position:relative;z-index:1}
 .std-flag .art-caption{z-index:2}
 .std-card-body p{min-height:50px}
+.contact{padding:56px 7%}
+.contact .section-heading{margin-bottom:24px;gap:40px}
+.contact .section-heading h2{font-size:38px}
+.contact .section-heading p{font-size:17px;line-height:1.65}
+.contact-grid{gap:36px;margin-top:0;grid-template-columns:.65fr 1.35fr}
+.contact-aside{padding:6px 0}
+.contact-aside h3{font-size:23px;margin:0 0 8px}
+.contact-aside>p{font-size:16.5px;line-height:1.65;margin:0}
+.contact-detail{margin-top:18px}
+.contact .small-note{margin-top:16px;font-size:15.5px;line-height:1.6}
+.inquiry-form{padding:24px 26px}
+.form-row{gap:14px}
+.inquiry-form label{font-size:15.5px;margin-bottom:12px}
+.inquiry-form input,.inquiry-form select,.inquiry-form textarea{margin-top:6px;padding:10px 12px;font-size:16px}
+.inquiry-form textarea{min-height:84px}
+.inquiry-form .button{padding:12px 22px}
+.inquiry-form p{font-size:15.5px;line-height:1.6}
+@media(max-width:900px){.contact{padding:44px 6%}.contact-grid{grid-template-columns:1fr;gap:22px}}
+@media(max-width:640px){.contact .section-heading h2{font-size:32px}.inquiry-form{padding:20px}}
