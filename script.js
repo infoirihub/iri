@@ -350,15 +350,18 @@ if (inquiryForm) {
   const wrap = document.getElementById('enquiry-wrap');
   const closeBtn = document.getElementById('enquiry-close');
   if (!openBtn || !wrap) return;
+  const section = document.getElementById('contact');
   function openForm() {
     wrap.hidden = false;
     openBtn.hidden = true;
     openBtn.setAttribute('aria-expanded', 'true');
+    if (section) section.classList.add('contact-open');
   }
   function closeForm() {
     wrap.hidden = true;
     openBtn.hidden = false;
     openBtn.setAttribute('aria-expanded', 'false');
+    if (section) section.classList.remove('contact-open');
   }
   window.openEnquiryForm = openForm;
   openBtn.addEventListener('click', openForm);
