@@ -580,3 +580,4 @@ header{height:96px;padding:0 4%}
 .hero-pagination{bottom:128px}
 @media(max-width:1100px){.hero-service-strip b{font-size:18.5px}}
 @media(max-width:900px){.hero-service-strip a{min-height:88px;padding:18px 16px}.hero-service-strip b{font-size:17.5px}.hero-carousel{padding-bottom:122px}.hero-pagination{bottom:108px}}
+@media(min-width:901px){.hero-carousel{min-height:calc(100vh - 96px);display:flex;flex-direction:column;justify-content:center}}
