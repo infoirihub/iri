@@ -643,6 +643,17 @@ Object.assign(AR,{
 "Enter an E number, e.g. E471":"أدخل رقم E، مثل E471","Enter product or brand name":"أدخل اسم المنتج أو العلامة التجارية","Search a term, e.g. emulsifier":"ابحث عن مصطلح، مثل مستحلب","Follow Halal Research Web":"تابع موقع أبحاث الحلال","Halal":"حلال","Haram":"حرام","Mashbooh":"مشبوه","Doubtful":"مشبوه","Not found":"غير موجود","Search":"بحث","Terms Explained":"شرح المصطلحات","Find E Number":"ابحث عن رقم E","Find PHS":"ابحث عن حالة الحلال","Ask Fatwa":"اطلب فتوى","Learn Research Methodology":"تعلّم منهجية البحث"
 });
 
+
+Object.assign(AR,{
+"01 / DISCOVER":"01 / اكتشف","02 / BUILD":"02 / ابنِ","03 / LEARN":"03 / تعلّم","04 / VERIFY":"04 / تحقق","05 / TEST":"05 / افحص","06 / READ":"06 / اقرأ","07 / RECITE":"07 / اتلُ",
+"e.g. microbiology, Karachi...":"مثال: علم الأحياء الدقيقة، كراتشي...","Search by code, title, country or topic":"ابحث بالرمز أو العنوان أو البلد أو الموضوع","Company name (optional)":"اسم الشركة (اختياري)","Please describe your question or project...":"صف سؤالك أو مشروعك...","Your full name":"اسمك الكامل","e.g. Chocolate":"مثال: الشوكولاتة","e.g. Karachi, Lahore, Islamabad":"مثال: كراتشي، لاهور، إسلام آباد","e.g. chocolate ingredient composition, gelatin source, species identification, alcohol, additives":"مثال: مكونات الشوكولاتة، مصدر الجيلاتين، تحديد الأنواع، الكحول، الإضافات",
+"Directory:":"الدليل:","the 18 cards below cover the laboratories in this directory. Six more laboratories in the":"تغطي البطاقات الـ18 أدناه المختبرات في هذا الدليل. وهناك ستة مختبرات أخرى في","enquiry form below":"نموذج الاستفسار أدناه","are internal corporate quality-control facilities; we are confirming whether they accept external samples.":"وهي مرافق داخلية لمراقبة الجودة في الشركات؛ نتحقق مما إذا كانت تقبل عينات خارجية.",
+"This is an initial directory. It does not list every Pakistani laboratory, and not every lab can perform every Halal-related test. PNAC accreditation applies to a laboratory's defined scope and methods; confirm current accreditation, the exact analyte and method, sample acceptance, turnaround time and quotation directly with the lab before sending samples. Halal Research Web helps you find and contact a laboratory; testing, reports and technical decisions remain the responsibility of the selected laboratory.":"هذا دليل أولي. لا يضم كل مختبرات باكستان، وليس كل مختبر قادراً على إجراء كل فحص متعلق بالحلال. ينطبق اعتماد PNAC على نطاق المختبر وطرقه المحددة؛ تأكد من الاعتماد الحالي والمادة والطريقة الدقيقة وقبول العينات ومدة الإنجاز وعرض السعر مباشرة مع المختبر قبل إرسال العينات. يساعدك موقع أبحاث الحلال في العثور على مختبر والتواصل معه؛ ويبقى الفحص والتقارير والقرارات التقنية مسؤولية المختبر المختار.",
+"Tell us the product and the parameter you want to verify, for example species identification, gelatin source, alcohol, additives, microbiological safety or contaminants. For laboratory testing enquiries, you can also reach Halal Research Web on WhatsApp at":"أخبرنا بالمنتج والمعيار الذي تريد التحقق منه، مثل تحديد الأنواع أو مصدر الجيلاتين أو الكحول أو الإضافات أو السلامة الميكروبيولوجية أو الملوثات. لاستفسارات فحص المختبرات يمكنك أيضاً التواصل مع موقع أبحاث الحلال عبر واتساب على",
+"Important: This directory is a curated starting point. It does not list every national regulation, adopted standard or current edition. ISO management-system and conformity-assessment standards are generally not Halal-specific; they support management, testing, inspection and certification activities. Training requests are reviewed before confirmation.":"مهم: هذا الدليل نقطة بداية مختارة. لا يضم كل اللوائح الوطنية أو المواصفات المعتمدة أو الإصدارات الحالية. مواصفات ISO لأنظمة الإدارة وتقييم المطابقة ليست خاصة بالحلال عموماً؛ بل تدعم أنشطة الإدارة والفحص والتفتيش والشهادة. تُراجع طلبات التدريب قبل التأكيد.",
+"NATIONAL":"وطنية","NATIONAL AUTHORITY":"هيئة وطنية","INTERGOVERNMENTAL":"بين الحكومات","REGIONAL":"إقليمية","INTERNATIONAL":"دولية","United Arab Emirates (UAE)":"الإمارات العربية المتحدة","Contact ↗":"اتصل بنا ↗","Halal":"حلال","Research Web":"أبحاث الحلال","QURAN • SUNNAH • RESEARCH • DIGITAL INNOVATION":"القرآن • السنة • البحث • الابتكار الرقمي"
+});
+
 var DICTS={ar:AR};
 var originals=new WeakMap();
 function translateNode(node,dict){
@@ -653,6 +664,8 @@ function translateNode(node,dict){
     var key=originals.get(node);
     var out=dict&&dict[key];
     if(!out&&dict){var m=key.match(/^(\d+) listed standards$/);if(m)out=m[1]+(dict===UR?' درج معیارات':' مواصفة مدرجة');
+      m=key.match(/^Showing (\d+) of (\d+) listed laboratories$/);if(m)out='عرض '+m[1]+' من '+m[2]+' مختبراً مدرجاً';
+      m=key.match(/^(\d+) standards shown across (\d+) organisations$/);if(m)out='عرض '+m[1]+' مواصفة عبر '+m[2]+' منظمات';
       m=key.match(/^Showing (\d+) of (\d+) laboratories$/);if(m)out=dict===UR?(m[2]+' میں سے '+m[1]+' لیبارٹریز دکھائی جا رہی ہیں'):('عرض '+m[1]+' من '+m[2]+' مختبراً');}
     if(out)node.nodeValue=raw.replace(trim,out);
     else node.nodeValue=raw.replace(trim,key);
@@ -674,6 +687,8 @@ function apply(lang){
   var dict=DICTS[lang]||null;
   translateNode(document.body,dict);
   document.documentElement.lang=lang;
+  if(!window.__hrwTitle)window.__hrwTitle=document.title;
+  document.title=(lang==='ar')?'موقع أبحاث الحلال | أبحاث وتدريب وشهادة وفحص مختبرات الحلال في باكستان':window.__hrwTitle;
   document.documentElement.dir=(lang==='en')?'ltr':'rtl';
   var btns=document.querySelectorAll('.lang-switch button');
   btns.forEach(function(b){b.classList.toggle('active',b.dataset.lang===lang);});
