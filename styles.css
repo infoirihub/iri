@@ -474,3 +474,7 @@ footer{border-top:1px solid var(--line)}
 .inquiry-form p{font-size:15.5px;line-height:1.6}
 @media(max-width:900px){.contact{padding:44px 6%}.contact-grid{grid-template-columns:1fr;gap:22px}}
 @media(max-width:640px){.contact .section-heading h2{font-size:32px}.inquiry-form{padding:20px}}
+.contact-grid{grid-template-columns:1fr}
+.footer-contact{margin:10px 0 4px;font-size:16px}
+.footer-contact a{color:inherit;font-weight:700;text-decoration:none}
+.footer-contact a:hover{text-decoration:underline}
