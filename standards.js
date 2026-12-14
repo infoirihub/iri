@@ -139,24 +139,23 @@ const standardsCatalog=[
  const root=document.getElementById('standards-groups'); if(!root)return;
  const search=document.getElementById('standards-search'), count=document.getElementById('standards-count');
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const images=[
-  ['std-pakistan','Faisal Mosque, Islamabad, Pakistan'],
-  ['std-malaysia','Petronas Twin Towers, Kuala Lumpur, Malaysia'],
-  ['std-uae','Dubai skyline, United Arab Emirates'],
-  ['std-saudi','Riyadh skyline, Saudi Arabia'],
-  ['std-oic','Istanbul skyline, Türkiye'],
-  ['std-gcc','Doha skyline, Qatar'],
-  ['std-iso','Quality auditor reviewing international standards']
+ const marks=[
+  ['flag-pakistan','Flag of Pakistan'],
+  ['flag-malaysia','Flag of Malaysia'],
+  ['flag-uae','Flag of the United Arab Emirates'],
+  ['flag-saudi','Flag of Saudi Arabia'],
+  ['emblem-oic','OIC / SMIIC emblem'],
+  ['emblem-gcc','GCC / GSO emblem'],
+  ['emblem-iso','ISO / IEC emblem']
  ];
- let selected=0;
  const itemCount=g=>g.items.filter(it=>it[1]).length;
  function itemsHtml(items){
   let html='';
   items.forEach(it=>{if(!it[1]){html+='<div class="standard-category-heading">'+esc(it[0])+'</div>';return;}html+='<article class="standard-item"><div><b>'+esc(it[0])+'</b><h3>'+esc(it[1])+'</h3><p>'+esc(it[2])+'</p></div><button type="button" class="standard-training-button" data-standard="'+esc(it[0])+'" data-standard-title="'+esc(it[1])+'">Request training <span>→</span></button></article>';});
   return html;
  }
- function panelHtml(g,items){
-  return '<div class="std-panel-head"><div><strong>'+esc(g.group)+'</strong><small>'+esc(g.subtitle)+' · '+items.filter(it=>it[1]).length+' listed standards</small></div><a class="standard-source" href="'+esc(g.url)+'" target="_blank" rel="noopener">Official catalogue / authority website ↗</a></div><div class="standard-items std-panel-items">'+itemsHtml(items)+'</div>';
+ function headHtml(g,items){
+  return '<div class="std-panel-head"><div><strong>'+esc(g.group)+'</strong><small>'+esc(g.subtitle)+' · '+items.filter(it=>it[1]).length+' listed standards</small></div><a class="standard-source" href="'+esc(g.url)+'" target="_blank" rel="noopener">Official catalogue / authority website ↗</a></div>';
  }
  function bindTraining(scope){
   scope.querySelectorAll('.standard-training-button').forEach(btn=>btn.addEventListener('click',()=>{
@@ -170,8 +169,12 @@ const standardsCatalog=[
   }));
  }
  function cardHtml(g,gi,dup){
-  const img=images[gi]||images[0];
-  return '<article class="std-card'+(gi===selected?' std-card-selected':'')+(dup?' std-card-dup':'')+'" data-group="'+gi+'"'+(dup?' aria-hidden="true"':'')+'><div class="std-photo"><img src="images/'+img[0]+'.webp" alt="'+esc(img[1])+'" loading="lazy"><span class="card-pill">'+String(gi+1).padStart(2,'0')+' / '+esc(g.kind.toUpperCase())+'</span></div><div class="std-card-body"><h3>'+esc(g.group)+'</h3><p>'+esc(g.subtitle)+'</p><span class="std-count">'+itemCount(g)+' listed standards</span><button type="button" class="text-link std-view" data-group="'+gi+'"'+(dup?' tabindex="-1"':'')+'>View standards <span>→</span></button></div></article>';
+  const mark=marks[gi]||marks[0];
+  return '<article class="std-card'+(dup?' std-card-dup':'')+'" data-group="'+gi+'"'+(dup?' aria-hidden="true"':'')+'><div class="std-flag"><img src="images/'+mark[0]+'.svg" alt="'+esc(mark[1])+'" loading="lazy"><span class="card-pill">'+String(gi+1).padStart(2,'0')+' / '+esc(g.kind.toUpperCase())+'</span></div><div class="std-card-body"><h3>'+esc(g.group)+'</h3><p>'+esc(g.subtitle)+'</p><span class="std-count">'+itemCount(g)+' listed standards</span><button type="button" class="text-link std-view" data-group="'+gi+'"'+(dup?' tabindex="-1"':'')+'>View standards <span>→</span></button></div><div class="std-detail" hidden><button type="button" class="std-close" aria-label="Close standards">×</button>'+headHtml(g,g.items)+'<div class="standard-items std-panel-items">'+itemsHtml(g.items)+'</div></div></article>';
+ }
+ function closeAll(){
+  root.querySelectorAll('.std-card.std-open').forEach(c=>{c.classList.remove('std-open','std-card-selected');const d=c.querySelector('.std-detail');if(d)d.hidden=true;});
+  const m=root.querySelector('.std-marquee');if(m)m.classList.remove('std-paused');
  }
  function render(){
   const q=(search.value||'').trim().toLowerCase();
@@ -180,7 +183,7 @@ const standardsCatalog=[
    standardsCatalog.forEach(g=>{
     const items=g.items.filter(it=>(g.group+' '+g.subtitle+' '+it.join(' ')).toLowerCase().includes(q));
     if(!items.length)return; groups++; total+=items.filter(it=>it[1]).length;
-    html+='<section class="std-panel">'+panelHtml(g,items)+'</section>';
+    html+='<section class="std-panel">'+headHtml(g,items)+'<div class="standard-items std-panel-items">'+itemsHtml(items)+'</div></section>';
    });
    root.innerHTML=html||'<p class="standards-empty">No matching standards found. Try another search term.</p>';
    count.textContent=total+' standards shown across '+groups+' organisations';
@@ -189,17 +192,23 @@ const standardsCatalog=[
   }
   const cards=standardsCatalog.map((g,gi)=>cardHtml(g,gi,false)).join('');
   const dups=standardsCatalog.map((g,gi)=>cardHtml(g,gi,true)).join('');
-  root.innerHTML='<div class="std-marquee"><div class="std-track">'+cards+dups+'</div></div><section class="std-panel" id="std-panel">'+panelHtml(standardsCatalog[selected],standardsCatalog[selected].items)+'</section>';
+  root.innerHTML='<div class="std-marquee"><div class="std-track">'+cards+dups+'</div></div>';
   const total=standardsCatalog.reduce((n,g)=>n+itemCount(g),0);
   count.textContent=total+' standards shown across '+standardsCatalog.length+' organisations';
   bindTraining(root);
   root.querySelectorAll('.std-view').forEach(btn=>btn.addEventListener('click',()=>{
-   selected=Number(btn.dataset.group);
-   root.querySelectorAll('.std-card').forEach(c=>c.classList.toggle('std-card-selected',Number(c.dataset.group)===selected));
-   const panel=document.getElementById('std-panel');
-   panel.innerHTML=panelHtml(standardsCatalog[selected],standardsCatalog[selected].items);
-   bindTraining(panel);
+   const card=btn.closest('.std-card');
+   const wasOpen=card.classList.contains('std-open');
+   closeAll();
+   if(wasOpen)return;
+   const detail=card.querySelector('.std-detail');
+   const rect=card.getBoundingClientRect();
+   detail.classList.toggle('std-detail-right',rect.left+640>window.innerWidth);
+   detail.hidden=false;
+   card.classList.add('std-open','std-card-selected');
+   root.querySelector('.std-marquee').classList.add('std-paused');
   }));
+  root.querySelectorAll('.std-close').forEach(btn=>btn.addEventListener('click',closeAll));
  }
  search.addEventListener('input',render); render();
 })();
