@@ -591,3 +591,15 @@ html[dir="rtl"] .service-marquee,html[dir="rtl"] .lab-marquee,html[dir="rtl"] .s
 html[dir="rtl"] .service-card,html[dir="rtl"] .lab-card,html[dir="rtl"] .std-card{direction:rtl;text-align:right}
 html[dir="rtl"] .hero-service-strip{direction:rtl}
 @media(max-width:900px){.lang-switch{align-self:flex-start}}
+html[dir="rtl"] *{letter-spacing:0!important}
+html[lang="ur"] body{line-height:2.05}
+html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3{line-height:1.95}
+html[lang="ur"] .hero-slide-copy h1,html[lang="ur"] .hero-slide-copy h2{font-size:clamp(36px,4.6vw,58px);line-height:1.9}
+html[lang="ar"] .hero-slide-copy h1,html[lang="ar"] .hero-slide-copy h2{line-height:1.35}
+html[dir="rtl"] .section-kicker,html[dir="rtl"] .eyebrow{font-size:17px;font-weight:700}
+html[lang="ur"] .nav{font-size:18px}
+html[lang="ur"] .service-card p,html[lang="ur"] .lab-card p,html[lang="ur"] .std-card p{line-height:2.15}
+html[lang="ur"] .button,html[lang="ur"] .nav-cta{line-height:1.9}
+html[dir="rtl"] .footer-col>a{line-height:2}
+html[dir="rtl"] .hero-service-strip b{line-height:1.9}
+html[dir="rtl"] input,html[dir="rtl"] select,html[dir="rtl"] textarea{text-align:right}
