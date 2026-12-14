@@ -450,3 +450,8 @@ footer{border-top:1px solid var(--line)}
 .std-close:hover{background:#f2f7f2}
 .std-detail .std-panel-head{padding-right:44px}
 @media(max-width:640px){.std-flag{height:135px}.std-flag img{height:92px}.std-detail{width:94vw;padding:18px}}
+.std-card{overflow:visible}
+.std-flag{border-radius:17px 17px 0 0}
+.std-flag img{object-fit:contain;position:relative;z-index:1}
+.std-flag .art-caption{z-index:2}
+.std-card-body p{min-height:50px}
