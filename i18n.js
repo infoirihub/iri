@@ -713,6 +713,7 @@ Object.assign(UR,{"Research": "علمی تحقیق سے ڈیجیٹل حل تک",
 Object.assign(UR,{"Research": "تحقیق", "Research & Digital Solutions": "علمی تحقیق سے ڈیجیٹل حل تک"});Object.assign(AR,{"Research & Digital Solutions": "من البحث العلمي إلى الحلول الرقمية"});
 Object.assign(UR,{"Connecting Halal knowledge, industry and standards.": "فقہ الحلال، انڈسٹری اور حلال معیارات کا بہترین امتزاج"});
 Object.assign(AR,{"Research Web": "شبكة بحوث الحلال", "QURAN • SUNNAH • RESEARCH • DIGITAL INNOVATION": "القرآن • السنة • البحث • الابتكار الرقمي"});
+Object.assign(UR,{"STANDARDS DIRECTORY": "معیارات کی منظم فہرست اور تربیتی رہنمائی", "Explore Halal and supporting standards": "حلال اور بین الاقوامی معیارات", "by country or organisation.": "ملک یا ادارے کے لحاظ سے معیارات تلاش کریں اور ان کی تفصیلات سے آگاہ ہوں۔", "Select a country or standards organisation to view its relevant standards. Choose any standard to request professional training on that specific framework. The directory lists 45 Halal standards and 70 supporting ISO/IEC standards.": "اپنی ضرورت کے مطابق مطلوبہ معیار منتخب کریں اور اس پر پیشہ ورانہ تربیت کے لیے درخواست جمع کروائیں۔", "A structured reference and training directory": "معیارات کی منظم فہرست اور تربیتی رہنمائی"});
 var DICTS={ur:UR,ar:AR};
 var originals=new WeakMap();
 function translateNode(node,dict){
