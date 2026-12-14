@@ -372,7 +372,7 @@ footer{border-top:1px solid var(--line)}
 .social-links a svg[fill="none"],.social-follow svg[fill="none"]{fill:none}
 
 .service-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.service-track{display:flex;gap:22px;width:max-content;padding:6px 2px 14px;animation:service-scroll 55s linear infinite}
+.service-track{display:flex;gap:22px;width:max-content;padding:6px 2px 14px;animation:service-scroll 75s linear infinite}
 .service-marquee:hover .service-track,.service-marquee:focus-within .service-track{animation-play-state:paused}
 @keyframes service-scroll{to{transform:translateX(calc(-50% - 11px))}}
 .service-track .service-card{flex:0 0 340px;display:flex;flex-direction:column}
