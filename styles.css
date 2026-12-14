@@ -417,3 +417,24 @@ footer{border-top:1px solid var(--line)}
 @media(max-width:900px){.lab-marquee.lab-filtering .lab-card{flex-basis:calc(50% - 9px);max-width:calc(50% - 9px)}}
 @media(max-width:640px){.lab-track .lab-card{flex-basis:290px}.lab-marquee.lab-filtering .lab-card{flex-basis:100%;max-width:100%}}
 @media(prefers-reduced-motion:reduce){.lab-track{animation:none}.lab-marquee{overflow-x:auto}}
+.std-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.std-track{display:flex;gap:20px;width:max-content;align-items:flex-start;animation:std-scroll 75s linear infinite;padding:6px 2px 16px}
+.std-marquee:hover .std-track,.std-marquee:focus-within .std-track{animation-play-state:paused}
+@keyframes std-scroll{to{transform:translateX(calc(-50% - 10px))}}
+.std-card{flex:0 0 320px;background:#fff;border:1px solid #e8eee8;border-radius:17px;overflow:hidden;box-shadow:0 10px 30px #123e2b08;display:flex;flex-direction:column}
+.std-card-selected{border-color:#b78a2d;box-shadow:0 12px 32px rgba(183,138,45,.22)}
+.std-photo{height:150px;position:relative;overflow:hidden}
+.std-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.std-card-body{padding:16px 20px 18px;display:flex;flex-direction:column}
+.std-card-body h3{font-size:20px;margin:0 0 6px;color:#063f34}
+.std-card-body p{font-size:16px;line-height:1.55;color:#63746e;margin:0 0 10px}
+.std-count{font-size:15px;font-weight:700;color:#8a6d1f;letter-spacing:.4px}
+.std-view{background:none;border:0;cursor:pointer;text-align:left;font:inherit;margin-top:12px}
+.std-panel{background:#fff;border:1px solid #e8eee8;border-radius:17px;padding:22px 24px;margin-top:8px}
+.std-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;border-bottom:1px solid #edf1ed;padding-bottom:14px}
+.std-panel-head strong{display:block;font-size:22px;color:#063f34}
+.std-panel-head small{font-size:16px;color:#63746e}
+.std-panel .standard-source{margin-top:4px}
+.std-panel-items{padding:0}
+@media(max-width:640px){.std-card{flex-basis:280px}.std-photo{height:135px}.std-panel{padding:18px}}
+@media(prefers-reduced-motion:reduce){.std-track{animation:none}.std-marquee{overflow-x:auto}}

@@ -139,18 +139,27 @@ const standardsCatalog=[
  const root=document.getElementById('standards-groups'); if(!root)return;
  const search=document.getElementById('standards-search'), count=document.getElementById('standards-count');
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function render(){
-  const q=(search.value||'').trim().toLowerCase(); let total=0,html='';
-  standardsCatalog.forEach((g,gi)=>{
-   const items=g.items.filter(it=>(g.group+' '+g.subtitle+' '+it.join(' ')).toLowerCase().includes(q));
-   if(!items.length)return; total+=items.filter(it=>it[1]).length;
-   html+='<details class="standard-group" '+(q?'open':'')+'><summary><span class="standard-group-number">'+String(gi+1).padStart(2,'0')+'</span><span class="standard-group-title"><strong>'+esc(g.group)+'</strong><small>'+esc(g.subtitle)+' · '+items.filter(it=>it[1]).length+' listed standards</small></span><span class="standard-group-arrow">⌄</span></summary><div class="standard-items">';
-   items.forEach(it=>{if(!it[1]){html+='<div class="standard-category-heading">'+esc(it[0])+'</div>';return;}html+='<article class="standard-item"><div><b>'+esc(it[0])+'</b><h3>'+esc(it[1])+'</h3><p>'+esc(it[2])+'</p></div><button type="button" class="standard-training-button" data-standard="'+esc(it[0])+'" data-standard-title="'+esc(it[1])+'">Request training <span>→</span></button></article>';});
-   html+='<a class="standard-source" href="'+esc(g.url)+'" target="_blank" rel="noopener">Official catalogue / authority website ↗</a></div></details>';
-  });
-  root.innerHTML=html||'<p class="standards-empty">No matching standards found. Try another search term.</p>';
-  count.textContent=total+' standards shown across '+(html?root.querySelectorAll('.standard-group').length:0)+' organisations';
-  root.querySelectorAll('.standard-training-button').forEach(btn=>btn.addEventListener('click',()=>{
+ const images=[
+  ['std-pakistan','Faisal Mosque, Islamabad, Pakistan'],
+  ['std-malaysia','Petronas Twin Towers, Kuala Lumpur, Malaysia'],
+  ['std-uae','Dubai skyline, United Arab Emirates'],
+  ['std-saudi','Riyadh skyline, Saudi Arabia'],
+  ['std-oic','Istanbul skyline, Türkiye'],
+  ['std-gcc','Doha skyline, Qatar'],
+  ['std-iso','Quality auditor reviewing international standards']
+ ];
+ let selected=0;
+ const itemCount=g=>g.items.filter(it=>it[1]).length;
+ function itemsHtml(items){
+  let html='';
+  items.forEach(it=>{if(!it[1]){html+='<div class="standard-category-heading">'+esc(it[0])+'</div>';return;}html+='<article class="standard-item"><div><b>'+esc(it[0])+'</b><h3>'+esc(it[1])+'</h3><p>'+esc(it[2])+'</p></div><button type="button" class="standard-training-button" data-standard="'+esc(it[0])+'" data-standard-title="'+esc(it[1])+'">Request training <span>→</span></button></article>';});
+  return html;
+ }
+ function panelHtml(g,items){
+  return '<div class="std-panel-head"><div><strong>'+esc(g.group)+'</strong><small>'+esc(g.subtitle)+' · '+items.filter(it=>it[1]).length+' listed standards</small></div><a class="standard-source" href="'+esc(g.url)+'" target="_blank" rel="noopener">Official catalogue / authority website ↗</a></div><div class="standard-items std-panel-items">'+itemsHtml(items)+'</div>';
+ }
+ function bindTraining(scope){
+  scope.querySelectorAll('.standard-training-button').forEach(btn=>btn.addEventListener('click',()=>{
    const dept=document.getElementById('department'), service=document.getElementById('service'), std=document.querySelector('[name="standard"]');
    if(dept){dept.value='Halal Training';dept.dispatchEvent(new Event('change',{bubbles:true}));}
    if(service){const val='Training on '+btn.dataset.standard;let opt=[...service.options].find(o=>o.value===val||o.textContent===val);if(!opt){opt=document.createElement('option');opt.value=val;opt.textContent=val;service.appendChild(opt);}service.value=val;}
@@ -158,6 +167,38 @@ const standardsCatalog=[
    const msg=document.querySelector('[name="message"]');if(msg)msg.value='I would like to receive training on '+btn.dataset.standard+' '+btn.dataset.standardTitle+'. Please share the course outline, delivery format, duration and fee.';
    document.getElementById('contact').scrollIntoView({behavior:'smooth'});
    const feedback=document.getElementById('form-feedback');if(feedback)feedback.textContent='Your selected standard and training request have been added to the enquiry form. Please complete your contact details and submit.';
+  }));
+ }
+ function cardHtml(g,gi,dup){
+  const img=images[gi]||images[0];
+  return '<article class="std-card'+(gi===selected?' std-card-selected':'')+(dup?' std-card-dup':'')+'" data-group="'+gi+'"'+(dup?' aria-hidden="true"':'')+'><div class="std-photo"><img src="images/'+img[0]+'.webp" alt="'+esc(img[1])+'" loading="lazy"><span class="card-pill">'+String(gi+1).padStart(2,'0')+' / '+esc(g.kind.toUpperCase())+'</span></div><div class="std-card-body"><h3>'+esc(g.group)+'</h3><p>'+esc(g.subtitle)+'</p><span class="std-count">'+itemCount(g)+' listed standards</span><button type="button" class="text-link std-view" data-group="'+gi+'"'+(dup?' tabindex="-1"':'')+'>View standards <span>→</span></button></div></article>';
+ }
+ function render(){
+  const q=(search.value||'').trim().toLowerCase();
+  if(q){
+   let total=0,html='',groups=0;
+   standardsCatalog.forEach(g=>{
+    const items=g.items.filter(it=>(g.group+' '+g.subtitle+' '+it.join(' ')).toLowerCase().includes(q));
+    if(!items.length)return; groups++; total+=items.filter(it=>it[1]).length;
+    html+='<section class="std-panel">'+panelHtml(g,items)+'</section>';
+   });
+   root.innerHTML=html||'<p class="standards-empty">No matching standards found. Try another search term.</p>';
+   count.textContent=total+' standards shown across '+groups+' organisations';
+   bindTraining(root);
+   return;
+  }
+  const cards=standardsCatalog.map((g,gi)=>cardHtml(g,gi,false)).join('');
+  const dups=standardsCatalog.map((g,gi)=>cardHtml(g,gi,true)).join('');
+  root.innerHTML='<div class="std-marquee"><div class="std-track">'+cards+dups+'</div></div><section class="std-panel" id="std-panel">'+panelHtml(standardsCatalog[selected],standardsCatalog[selected].items)+'</section>';
+  const total=standardsCatalog.reduce((n,g)=>n+itemCount(g),0);
+  count.textContent=total+' standards shown across '+standardsCatalog.length+' organisations';
+  bindTraining(root);
+  root.querySelectorAll('.std-view').forEach(btn=>btn.addEventListener('click',()=>{
+   selected=Number(btn.dataset.group);
+   root.querySelectorAll('.std-card').forEach(c=>c.classList.toggle('std-card-selected',Number(c.dataset.group)===selected));
+   const panel=document.getElementById('std-panel');
+   panel.innerHTML=panelHtml(standardsCatalog[selected],standardsCatalog[selected].items);
+   bindTraining(panel);
   }));
  }
  search.addEventListener('input',render); render();
