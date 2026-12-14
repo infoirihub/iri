@@ -581,3 +581,13 @@ header{height:96px;padding:0 4%}
 @media(max-width:1100px){.hero-service-strip b{font-size:18.5px}}
 @media(max-width:900px){.hero-service-strip a{min-height:88px;padding:18px 16px}.hero-service-strip b{font-size:17.5px}.hero-carousel{padding-bottom:122px}.hero-pagination{bottom:108px}}
 @media(min-width:901px){.hero-carousel{min-height:calc(100vh - 96px);display:flex;flex-direction:column;justify-content:center}}
+.lang-switch{display:flex;gap:3px;background:#eef4ef;border:1px solid #cfe0d4;border-radius:999px;padding:4px;align-items:center}
+.lang-switch button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font:700 15.5px 'DM Sans',sans-serif;cursor:pointer;color:#2c5b47;line-height:1.2}
+.lang-switch button:hover{background:#dcebe1}
+.lang-switch button.active{background:#00572C;color:#fff}
+html[dir="rtl"] body{font-family:'Noto Naskh Arabic','DM Sans',sans-serif}
+html[lang="ur"] body{font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic',serif;line-height:2}
+html[dir="rtl"] .service-marquee,html[dir="rtl"] .lab-marquee,html[dir="rtl"] .std-marquee{direction:ltr}
+html[dir="rtl"] .service-card,html[dir="rtl"] .lab-card,html[dir="rtl"] .std-card{direction:rtl;text-align:right}
+html[dir="rtl"] .hero-service-strip{direction:rtl}
+@media(max-width:900px){.lang-switch{align-self:flex-start}}
