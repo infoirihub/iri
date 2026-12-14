@@ -509,3 +509,9 @@ footer{border-top:1px solid var(--line)}
 .contact-open .contact-layout{grid-template-columns:1fr}
 @media(max-width:1100px){.contact-layout{grid-template-columns:1fr;gap:22px}.contact-intro{margin-left:auto;margin-right:auto}}
 .inquiry-form .button.primary.submit{margin-right:12px}
+.journey{padding:48px 7%;gap:56px}
+.journey-copy>p{line-height:1.65;margin:16px 0 20px}
+.steps{gap:18px}
+.steps>div{padding-bottom:16px}
+.steps small{margin-top:5px;line-height:1.55}
+@media(max-width:900px){.journey{padding:40px 6%;gap:28px}}
