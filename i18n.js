@@ -673,7 +673,29 @@ Object.assign(AR,{
 "WhatsApp +923093873692":"واتساب +923093873692"
 });
 
-var DICTS={ar:AR};
+
+Object.assign(UR,{
+"Halal":"حلال","Research Web":"ریسرچ ویب","Research &":"ریسرچ اور","Web":"ویب","QURAN • SUNNAH • RESEARCH • DIGITAL INNOVATION":"قرآن • سنت • ریسرچ • ڈیجیٹل جدت",
+"01 / DISCOVER":"01 / جانیے","02 / BUILD":"02 / بنائیے","03 / LEARN":"03 / سیکھیے","04 / VERIFY":"04 / تصدیق","05 / TEST":"05 / ٹیسٹ","06 / READ":"06 / پڑھیے","07 / RECITE":"07 / تلاوت",
+"01 / NATIONAL":"01 / قومی","02 / NATIONAL":"02 / قومی","03 / NATIONAL AUTHORITY":"03 / قومی ادارہ","04 / NATIONAL":"04 / قومی","05 / INTERGOVERNMENTAL":"05 / بین الحکومتی","06 / REGIONAL":"06 / علاقائی","07 / INTERNATIONAL":"07 / بین الاقوامی",
+"NATIONAL":"قومی","NATIONAL AUTHORITY":"قومی ادارہ","INTERGOVERNMENTAL":"بین الحکومتی","REGIONAL":"علاقائی","INTERNATIONAL":"بین الاقوامی","United Arab Emirates (UAE)":"متحدہ عرب امارات","Contact ↗":"رابطہ ↗",
+"e.g. microbiology, Karachi...":"مثلاً مائیکرو بائیولوجی، کراچی...","Search by code, title, country or topic":"کوڈ، عنوان، ملک یا موضوع سے تلاش کریں","Company name (optional)":"کمپنی کا نام (اختیاری)","Please describe your question or project...":"اپنا سوال یا منصوبہ بیان کریں...","Your full name":"آپ کا پورا نام","e.g. Chocolate":"مثلاً چاکلیٹ","e.g. Karachi, Lahore, Islamabad":"مثلاً کراچی، لاہور، اسلام آباد","e.g. chocolate ingredient composition, gelatin source, species identification, alcohol, additives":"مثلاً چاکلیٹ کے اجزا، جیلیٹن کا ماخذ، نوع کی شناخت، الکحل، اضافی اجزا",
+"Directory:":"ڈائریکٹری:","the 18 cards below cover the laboratories in this directory. Six more laboratories in the":"نیچے دیے گئے 18 کارڈز اس ڈائریکٹری کی لیبارٹریوں پر مشتمل ہیں۔ مزید چھ لیبارٹریاں","enquiry form below":"نیچے دیے گئے استفسار فارم","are internal corporate quality-control facilities; we are confirming whether they accept external samples.":"میں کمپنیوں کی اندرونی کوالٹی کنٹرول سہولتیں ہیں؛ ہم تصدیق کر رہے ہیں کہ آیا وہ بیرونی نمونے قبول کرتی ہیں۔",
+"This is an initial directory. It does not list every Pakistani laboratory, and not every lab can perform every Halal-related test. PNAC accreditation applies to a laboratory's defined scope and methods; confirm current accreditation, the exact analyte and method, sample acceptance, turnaround time and quotation directly with the lab before sending samples. Halal Research Web helps you find and contact a laboratory; testing, reports and technical decisions remain the responsibility of the selected laboratory.":"یہ ابتدائی ڈائریکٹری ہے۔ اس میں پاکستان کی ہر لیبارٹری شامل نہیں، اور ہر لیبارٹری حلال سے متعلق ہر ٹیسٹ نہیں کر سکتی۔ PNAC کی منظوری لیبارٹری کے مقررہ دائرے اور طریقوں پر لاگو ہوتی ہے؛ نمونے بھیجنے سے پہلے موجودہ منظوری، درست مادہ اور طریقہ، نمونوں کی قبولیت، وقت اور قیمت براہ راست لیبارٹری سے تصدیق کر لیں۔ حلال ریسرچ ویب آپ کو لیبارٹری تلاش کرنے اور اس سے رابطے میں مدد دیتا ہے؛ ٹیسٹنگ، رپورٹس اور تکنیکی فیصلے منتخب لیبارٹری کی ذمہ داری ہیں۔",
+"Tell us the product and the parameter you want to verify, for example species identification, gelatin source, alcohol, additives, microbiological safety or contaminants. For laboratory testing enquiries, you can also reach Halal Research Web on WhatsApp at":"ہمیں پروڈکٹ اور وہ پیمانہ بتائیں جس کی تصدیق چاہیے، مثلاً نوع کی شناخت، جیلیٹن کا ماخذ، الکحل، اضافی اجزا، مائیکرو بائیولوجیکل حفاظت یا آلودگیاں۔ لیبارٹری ٹیسٹنگ کے استفسار کے لیے آپ حلال ریسرچ ویب سے واٹس ایپ پر بھی رابطہ کر سکتے ہیں",
+"Important: This directory is a curated starting point. It does not list every national regulation, adopted standard or current edition. ISO management-system and conformity-assessment standards are generally not Halal-specific; they support management, testing, inspection and certification activities. Training requests are reviewed before confirmation.":"اہم: یہ ڈائریکٹری ایک منتخب آغاز ہے۔ اس میں ہر قومی ضابطہ، منظور شدہ معیار یا موجودہ ایڈیشن شامل نہیں۔ ISO کے انتظامی نظام اور مطابقت کی جانچ کے معیارات عموماً حلال کے لیے مخصوص نہیں؛ وہ انتظام، ٹیسٹنگ، معائنہ اور سرٹیفیکیشن کی سرگرمیوں کی معاونت کرتے ہیں۔ تربیتی درخواستوں کا جائزہ تصدیق سے پہلے لیا جاتا ہے۔",
+"Pakistan Standards and Quality Control Authority (PSQCA)":"پاکستان اسٹینڈرڈز اینڈ کوالٹی کنٹرول اتھارٹی (PSQCA)",
+"Department of Standards Malaysia (JSM) / MySOL":"محکمہ معیارات ملائیشیا (JSM) / MySOL",
+"Ministry of Industry and Advanced Technology (MoIAT)":"وزارت صنعت و جدید ٹیکنالوجی (MoIAT)",
+"Saudi Standards, Metrology and Quality Organization (SASO) / Saudi Halal Center":"سعودی معیارات، پیمائش و معیار کی تنظیم (SASO) / سعودی حلال سینٹر",
+"Standards and Metrology Institute for اسلامی Countries":"اسلامی ممالک کا معیارات و پیمائش ادارہ",
+"Standards and Metrology Institute for Islamic Countries":"اسلامی ممالک کا معیارات و پیمائش ادارہ",
+"GCC Standardization Organization":"خلیجی تعاون کونسل کی معیارات تنظیم",
+"International Organization for Standardization / International Electrotechnical Commission":"بین الاقوامی تنظیم برائے معیارات / بین الاقوامی الیکٹرو ٹیکنیکل کمیشن",
+"WhatsApp +923093873692":"واٹس ایپ +923093873692","Research & Web":"ریسرچ اور ویب","Explore Research & Web":"ریسرچ اور ویب دیکھیں","01 Research & Web":"01 ریسرچ اور ویب"
+});
+
+var DICTS={ur:UR,ar:AR};
 var originals=new WeakMap();
 function translateNode(node,dict){
   if(node.nodeType===3){
@@ -683,8 +705,8 @@ function translateNode(node,dict){
     var key=originals.get(node);
     var out=dict&&Object.prototype.hasOwnProperty.call(dict,key)?dict[key]:null;
     if(!out&&dict){var m=key.match(/^(\d+) listed standards$/);if(m)out=m[1]+(dict===UR?' درج معیارات':' مواصفة مدرجة');
-      m=key.match(/^Showing (\d+) of (\d+) listed laboratories$/);if(m)out='عرض '+m[1]+' من '+m[2]+' مختبراً مدرجاً';
-      m=key.match(/^(\d+) standards shown across (\d+) organisations$/);if(m)out='عرض '+m[1]+' مواصفة عبر '+m[2]+' منظمات';
+      m=key.match(/^Showing (\d+) of (\d+) listed laboratories$/);if(m)out=(current==='ur')?m[2]+' میں سے '+m[1]+' لیبارٹریاں دکھائی جا رہی ہیں':'عرض '+m[1]+' من '+m[2]+' مختبراً مدرجاً';
+      m=key.match(/^(\d+) standards shown across (\d+) organisations$/);if(m)out=(current==='ur')?m[2]+' اداروں کے '+m[1]+' معیارات دکھائے جا رہے ہیں':'عرض '+m[1]+' مواصفة عبر '+m[2]+' منظمات';
       m=key.match(/^Showing (\d+) of (\d+) laboratories$/);if(m)out=dict===UR?(m[2]+' میں سے '+m[1]+' لیبارٹریز دکھائی جا رہی ہیں'):('عرض '+m[1]+' من '+m[2]+' مختبراً');}
     if(out!==null&&out!==undefined)node.nodeValue=raw.replace(trim,out);
     else node.nodeValue=raw.replace(trim,key);
@@ -707,7 +729,7 @@ function apply(lang){
   translateNode(document.body,dict);
   document.documentElement.lang=lang;
   if(!window.__hrwTitle)window.__hrwTitle=document.title;
-  document.title=(lang==='ar')?'موقع أبحاث الحلال | أبحاث وتدريب وشهادة وفحص مختبرات الحلال في باكستان':window.__hrwTitle;
+  document.title=(lang==='ar')?'موقع أبحاث الحلال | أبحاث وتدريب وشهادة وفحص مختبرات الحلال في باكستان':(current==='ur')?'حلال ریسرچ ویب | حلال ریسرچ، ٹریننگ، سرٹیفیکیشن اور لیبارٹری ٹیسٹنگ پاکستان':window.__hrwTitle;
   document.documentElement.dir=(lang==='en')?'ltr':'rtl';
   var btns=document.querySelectorAll('.lang-switch button');
   btns.forEach(function(b){b.classList.toggle('active',b.dataset.lang===lang);});
