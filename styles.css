@@ -478,3 +478,6 @@ footer{border-top:1px solid var(--line)}
 .footer-contact{margin:10px 0 4px;font-size:16px}
 .footer-contact a{color:inherit;font-weight:700;text-decoration:none}
 .footer-contact a:hover{text-decoration:underline}
+.std-flag img{height:96px}
+.std-flag .art-caption{left:14px;bottom:10px;font-size:14px;letter-spacing:1.6px;background:rgba(255,255,255,.94);padding:4px 11px;border-radius:20px;box-shadow:0 4px 14px rgba(6,63,52,.16)}
+.footer-contact a{white-space:nowrap}
