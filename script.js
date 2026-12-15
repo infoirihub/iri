@@ -97,7 +97,17 @@ const FORM_T = {
     err: 'تعذّر إرسال النموذج. يرجى استخدام واتساب أو مراسلتنا على halalresearchweb@gmail.com مباشرة.' }
 };
 function formLang() { try { const l = localStorage.getItem('hrw-lang'); return FORM_T[l] ? l : 'en'; } catch (e) { return 'en'; } }
+const PROG_T = {
+  ur: { quran: 'آن لائن قرآن انسٹیٹوٹ', research: 'حلال ریسرچ', methodology: 'ریسرچ میتھڈالوجی', fatwa: 'حلال فتویٰ', training: 'حلال ٹریننگ', certification: 'حلال سرٹیفیکیشن', lab: 'لیبارٹری ٹیسٹنگ', library: 'حلال ڈیجیٹل لائبریری', digital: 'ڈیجیٹل انوویشن', general: 'عام معلومات' },
+  ar: { quran: 'معهد القرآن عبر الإنترنت', research: 'أبحاث الحلال', methodology: 'منهجية البحث', fatwa: 'الفتاوى الحلال', training: 'التدريب الحلال', certification: 'شهادة الحلال', lab: 'الفحص المخبري', library: 'المكتبة الرقمية الحلال', digital: 'الابتكار الرقمي', general: 'استفسار عام' }
+};
 let currentProgramme = 'general';
+function paintEnquiryHeading() {
+  const h = document.getElementById('enquiry-heading');
+  if (!h) return;
+  const l = formLang();
+  h.textContent = (PROG_T[l] && PROG_T[l][currentProgramme]) || PROG_LABELS[currentProgramme];
+}
 function selectProgramme(key) {
   if (!PROG_LABELS[key]) key = 'general';
   currentProgramme = key;
@@ -111,6 +121,9 @@ function selectProgramme(key) {
   if (hidden) hidden.value = PROG_LABELS[key];
   const subject = document.getElementById('enquiry-subject');
   if (subject) subject.value = 'Halal Research Web enquiry: ' + PROG_LABELS[key];
+  paintEnquiryHeading();
+  const step2 = document.getElementById('enquiry-step2');
+  if (step2) { step2.classList.remove('step-reveal'); void step2.offsetWidth; step2.classList.add('step-reveal'); }
 }
 window.selectEnquiryProgramme = selectProgramme;
 function collectFields() {
@@ -151,7 +164,7 @@ if (inquiryForm) {
   function applyPlaceholder() { if (msgBox) msgBox.placeholder = FORM_T[formLang()].ph; }
   applyPlaceholder();
   document.querySelectorAll('.lang-switch button').forEach(b =>
-    b.addEventListener('click', () => setTimeout(applyPlaceholder, 0)));
+    b.addEventListener('click', () => setTimeout(() => { applyPlaceholder(); paintEnquiryHeading(); }, 0)));
 
   document.getElementById('whatsapp-send')?.addEventListener('click', () => {
     const t = FORM_T[formLang()];

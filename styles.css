@@ -701,3 +701,12 @@ html[lang="ur"] .share-btn,html[lang="ar"] .share-btn{line-height:1.9}
 .whatsapp-send:hover{background:#0e7440}
 html[dir="rtl"] .prog-chips{flex-direction:row}
 @media(max-width:640px){.prog-chip{font-size:14.5px;padding:8px 12px}.send-row .button{flex:1 1 100%}}
+/* Two-step enquiry form professionalism */
+.simple-form .step-badge{display:inline-block;background:#00572C;color:#fff;border-radius:20px;padding:2px 12px;font-size:13px;font-weight:800;margin-inline-end:8px;vertical-align:2px}
+.simple-form .enquiry-heading{font-size:22px;color:var(--deep,#063f34);margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #CDA44E}
+.simple-form label{margin-bottom:12px}
+.simple-form input,.simple-form select,.simple-form textarea{font-size:16px;padding:11px 12px;margin-top:6px;box-sizing:border-box}
+.simple-form .prog-fields[hidden]{display:none!important}
+.enquiry-step2.step-reveal{animation:stepReveal .45s ease both}
+@keyframes stepReveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.enquiry-step2.step-reveal{animation:none}}
