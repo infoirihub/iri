@@ -689,3 +689,15 @@ html[lang="ur"] .share-btn,html[lang="ar"] .share-btn{line-height:1.9}
 .fatwa-ask textarea{min-height:96px;resize:vertical}
 .fatwa-ask .form-feedback{font-size:16px;color:var(--muted);line-height:1.65;margin:14px 0 0}
 @media(max-width:700px){.fatwa-ask{margin:0 6% 52px;padding:22px 20px}.fatwa-ask .form-row{grid-template-columns:1fr}}
+/* Simple per-programme enquiry form */
+.simple-form .prog-label{font-size:16px;font-weight:800;color:var(--deep,#063f34);margin:0 0 10px}
+.prog-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.prog-chip{border:1.5px solid #c8d9ce;background:#f4f8f5;color:#075744;font:700 15px 'DM Sans',sans-serif;padding:9px 15px;border-radius:30px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.prog-chip:hover{border-color:#075744}
+.prog-chip.active{background:#00572C;border-color:#00572C;color:#fff;box-shadow:0 0 0 2px #CDA44E inset}
+.send-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.send-row .button{flex:1 1 200px;text-align:center;cursor:pointer;border:0}
+.whatsapp-send{background:#128C4B;color:#fff;font-weight:800}
+.whatsapp-send:hover{background:#0e7440}
+html[dir="rtl"] .prog-chips{flex-direction:row}
+@media(max-width:640px){.prog-chip{font-size:14.5px;padding:8px 12px}.send-row .button{flex:1 1 100%}}

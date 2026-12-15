@@ -58,163 +58,138 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
 }
 
-const dept = document.getElementById('department');
-const service = document.getElementById('service');
-const labFields = document.getElementById('lab-request-fields');
-const labSelect = document.getElementById('preferred-laboratory');
-const requiredTest = document.querySelector('[name="required_test"]');
+/* Simple per-programme enquiry form: programme chips, few fields, WhatsApp or Email. */
 const inquiryForm = document.getElementById('inquiry-form');
 const feedback = document.getElementById('form-feedback');
-const whatsappLink = document.getElementById('whatsapp-enquiry');
-const formSubmitButton = inquiryForm?.querySelector('button[type="submit"]');
-
-const options = {
-  'Research': ['Ingredient Halal Status Assessment', 'Product Halal Assessment', 'Shariah Research Question', 'Technical Ingredient Query', 'Research Methodology Course'],
-'Digital Innovation': ['Website / App Development'],
-  'Halal Training': ['Basic Halal Awareness', 'Halal Internal Auditor Training', 'Halal Lead Auditor Training', 'HACCP / ISO / GMP Training', 'Standards Orientation', 'Corporate Training'],
-  'Learn Quran Online': ['Qaida Quran', 'Nazra Quran', 'Hifz Quran', 'Islamic Tarbiyah'],
-  'Certification': ['Halal Certification', 'ISO Certification', 'HACCP Certification', 'GMP Certification', 'Certification Consultancy'],
-  'Laboratory Testing': ['Food Product Testing', 'Ingredient Composition Analysis', 'Microbiological Testing', 'Chemical / Additive Analysis', 'Halal-related Product Testing', 'Species / DNA Identification', 'Gelatin / Collagen Source Analysis', 'Alcohol / Ethanol Analysis', 'Contaminants / Residue Testing', 'Find a Suitable Laboratory', 'Other'],
-  'Halal Digital Library': ['E-Book Purchase', 'Digital Library Subscription', 'Other'],
-  'General Inquiry': ['General Information', 'Partnership', 'Other']
+const PROG_LABELS = {
+  quran: 'Online Quran Institute', research: 'Halal Research', methodology: 'Research Methodology',
+  fatwa: 'Halal Fatwa', training: 'Halal Training', certification: 'Halal Certification',
+  lab: 'Laboratory Testing', library: 'Halal Digital Library', digital: 'Digital Innovation',
+  general: 'General Inquiry'
 };
-
-function updateServices() {
-  if (!dept || !service) return;
-  service.innerHTML = '<option value="">Choose a service</option>';
-  (options[dept.value] || []).forEach(item => {
-    const option = document.createElement('option');
-    option.textContent = item;
-    service.appendChild(option);
+const DEPT_MAP = {
+  'Online Quran Institute': 'quran', 'Learn Quran Online': 'quran', 'Halal Research': 'research',
+  'Research': 'methodology', 'Research Methodology': 'methodology', 'Halal Fatwa': 'fatwa',
+  'Halal Training': 'training', 'Training': 'training', 'Certification': 'certification',
+  'Halal Certification': 'certification', 'Laboratory Testing': 'lab', 'Lab Testing': 'lab',
+  'Halal Digital Library': 'library', 'Digital Innovation': 'digital', 'General Inquiry': 'general'
+};
+const FIELD_LABELS = {
+  name: 'Name', country: 'Country', whatsapp: 'WhatsApp', email: 'Email', message: 'Message',
+  language: 'Language', course: 'Course', topic: 'Topic', methodology_topic: 'I need help with',
+  level: 'Level', fatwa_category: 'Question category', training: 'Training', mode: 'Mode',
+  product_company: 'Product / company type', standard: 'Standard', test_type: 'Test type',
+  product: 'Product', preferred_laboratory: 'Preferred laboratory', library_interest: 'Interested in',
+  book_title: 'Book / title', digital_service: 'Service'
+};
+const FORM_T = {
+  en: { ph: 'Write your message here', needNameWhats: 'Please write your name and WhatsApp number, then tap Send on WhatsApp.',
+    needNameContact: 'Please write your name and your email or WhatsApp number, then tap Send by Email.',
+    sending: 'Sending your enquiry…', ok: 'Thank you. Your enquiry has been sent successfully. We will contact you soon.',
+    err: 'We could not send the form. Please use WhatsApp or email halalresearchweb@gmail.com directly.' },
+  ur: { ph: 'اپنا پیغام یہاں لکھیں', needNameWhats: 'براہ کرم اپنا نام اور واٹس ایپ نمبر لکھیں، پھر واٹس ایپ پر بھیجیں دبائیں۔',
+    needNameContact: 'براہ کرم اپنا نام اور ای میل یا واٹس ایپ نمبر لکھیں، پھر ای میل سے بھیجیں دبائیں۔',
+    sending: 'آپ کی درخواست بھیجی جا رہی ہے…', ok: 'شکریہ۔ آپ کی درخواست کامیابی سے بھیج دی گئی ہے۔ ہم جلد رابطہ کریں گے۔',
+    err: 'فارم نہیں بھیجا جا سکا۔ براہ کرم واٹس ایپ استعمال کریں یا halalresearchweb@gmail.com پر ای میل کریں۔' },
+  ar: { ph: 'اكتب رسالتك هنا', needNameWhats: 'يرجى كتابة اسمك ورقم واتساب، ثم اضغط إرسال عبر واتساب.',
+    needNameContact: 'يرجى كتابة اسمك وبريدك الإلكتروني أو رقم واتساب، ثم اضغط إرسال بالبريد الإلكتروني.',
+    sending: 'جارٍ إرسال طلبك…', ok: 'شكراً لك. تم إرسال طلبك بنجاح. سنتواصل معك قريباً.',
+    err: 'تعذّر إرسال النموذج. يرجى استخدام واتساب أو مراسلتنا على halalresearchweb@gmail.com مباشرة.' }
+};
+function formLang() { try { const l = localStorage.getItem('hrw-lang'); return FORM_T[l] ? l : 'en'; } catch (e) { return 'en'; } }
+let currentProgramme = 'general';
+function selectProgramme(key) {
+  if (!PROG_LABELS[key]) key = 'general';
+  currentProgramme = key;
+  document.querySelectorAll('.prog-chip').forEach(chip => {
+    const active = chip.dataset.programme === key;
+    chip.classList.toggle('active', active);
+    chip.setAttribute('aria-pressed', String(active));
   });
-  const isLab = dept.value === 'Laboratory Testing';
-  if (labFields) labFields.hidden = !isLab;
-  if (labSelect) labSelect.required = isLab;
-  if (requiredTest) requiredTest.required = isLab;
-  if (formSubmitButton) {
-    formSubmitButton.innerHTML = isLab
-      ? 'Submit lab testing request <span>→</span>'
-      : 'Send enquiry <span>→</span>';
-  }
+  document.querySelectorAll('[data-prog-fields]').forEach(group => { group.hidden = group.dataset.progFields !== key; });
+  const hidden = document.getElementById('programme-value');
+  if (hidden) hidden.value = PROG_LABELS[key];
+  const subject = document.getElementById('enquiry-subject');
+  if (subject) subject.value = 'Halal Research Web enquiry: ' + PROG_LABELS[key];
 }
-
-function updateWhatsAppLink() {
-  if (!inquiryForm || !whatsappLink) return;
-  const data = Object.fromEntries(new FormData(inquiryForm).entries());
-  const message = 'Halal Research Web enquiry\nName: ' + (data.name || '') +
-    '\nEmail: ' + (data.email || '') +
-    '\nCompany: ' + (data.company || '') +
-    '\nDepartment: ' + (data.department || '') +
-    '\nService: ' + (data.service || '') +
-    '\nProduct / sample: ' + (data.product_name || '') +
-    '\nPreferred laboratory: ' + (data.preferred_laboratory || '') +
-    '\nRequired test: ' + (data.required_test || '') +
-    '\nPreferred city: ' + (data.preferred_city || '') +
-    '\nStandard: ' + (data.standard || '') +
-    '\nPhone: ' + (data.phone || '') +
-    '\nKeep my details: ' + (data.data_retention || '') +
-    '\nMessage: ' + (data.message || '');
-  whatsappLink.href = 'https://wa.me/923093873692?text=' + encodeURIComponent(message);
+window.selectEnquiryProgramme = selectProgramme;
+function collectFields() {
+  const out = [];
+  if (!inquiryForm) return out;
+  inquiryForm.querySelectorAll('input[name], select[name], textarea[name]').forEach(el => {
+    if (el.type === 'hidden' || el.name.startsWith('_')) return;
+    const group = el.closest('[data-prog-fields]');
+    if (group && group.hidden) return;
+    const value = String(el.value || '').trim();
+    if (value) out.push([el.name, FIELD_LABELS[el.name] || el.name, value]);
+  });
+  return out;
 }
-
-const initialDept = new URLSearchParams(location.search).get('dept');
-if (dept && initialDept && options[initialDept]) {
-  dept.value = initialDept;
-  updateServices();
+function fieldValue(name) {
+  const el = inquiryForm?.querySelector('[name="' + name + '"]');
+  return el ? String(el.value || '').trim() : '';
 }
-
-const initialLab = new URLSearchParams(location.search).get('lab');
-if (labSelect && initialLab && dept && dept.value === 'Laboratory Testing') {
-  const match = [...labSelect.options].find(option => option.value.toLowerCase().includes(initialLab.toLowerCase()));
-  if (match) labSelect.value = match.value;
-}
-
-if (dept) {
-  dept.addEventListener('change', updateServices);
-  document.querySelectorAll('[data-department]').forEach(link => link.addEventListener('click', () => {
-    dept.value = link.dataset.department;
-    updateServices();
-  }));
-}
-
 if (inquiryForm) {
-  inquiryForm.addEventListener('input', updateWhatsAppLink);
-  inquiryForm.addEventListener('change', updateWhatsAppLink);
+  document.querySelectorAll('.prog-chip').forEach(chip =>
+    chip.addEventListener('click', () => selectProgramme(chip.dataset.programme)));
+  const params = new URLSearchParams(location.search);
+  const deptParam = params.get('dept');
+  if (deptParam && DEPT_MAP[deptParam]) selectProgramme(DEPT_MAP[deptParam]);
+  else if (params.get('lab')) selectProgramme('lab');
+  else selectProgramme('general');
+  const labParam = params.get('lab');
+  const labSelect = document.getElementById('preferred-laboratory');
+  if (labSelect && labParam) {
+    const match = [...labSelect.options].find(o => o.value.toLowerCase().includes(labParam.toLowerCase()));
+    if (match) labSelect.value = match.value;
+  }
+  document.querySelectorAll('[data-department]').forEach(link => link.addEventListener('click', () => {
+    const key = DEPT_MAP[link.dataset.department];
+    if (key) selectProgramme(key);
+  }));
+  const msgBox = document.getElementById('enquiry-message');
+  function applyPlaceholder() { if (msgBox) msgBox.placeholder = FORM_T[formLang()].ph; }
+  applyPlaceholder();
+  document.querySelectorAll('.lang-switch button').forEach(b =>
+    b.addEventListener('click', () => setTimeout(applyPlaceholder, 0)));
+
+  document.getElementById('whatsapp-send')?.addEventListener('click', () => {
+    const t = FORM_T[formLang()];
+    if (!fieldValue('name') || !fieldValue('whatsapp')) { if (feedback) feedback.textContent = t.needNameWhats; return; }
+    const lines = ['Halal Research Web enquiry', 'Programme: ' + PROG_LABELS[currentProgramme]];
+    collectFields().forEach(([, label, value]) => lines.push(label + ': ' + value));
+    window.open('https://wa.me/923093873692?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  });
+
   inquiryForm.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!inquiryForm.reportValidity()) return;
-
-    const submitButton = inquiryForm.querySelector('button[type="submit"]');
-    const isLabRequest = dept?.value === 'Laboratory Testing';
-    if (submitButton) {
-      submitButton.disabled = true;
-      submitButton.textContent = 'Sending…';
+    const t = FORM_T[formLang()];
+    if (!fieldValue('name') || (!fieldValue('email') && !fieldValue('whatsapp'))) {
+      if (feedback) feedback.textContent = t.needNameContact; return;
     }
-    if (feedback) feedback.textContent = 'Sending your enquiry securely…';
-
-    let databaseSaved = false;
+    const btn = document.getElementById('email-send');
+    if (btn) btn.disabled = true;
+    if (feedback) feedback.textContent = t.sending;
     try {
-      const formData = new FormData(inquiryForm);
-      const config = window.HALALRESEARCHWEB_SUPABASE || {};
-      if (isLabRequest && config.url && config.anonKey && window.supabase) {
-        const db = window.supabase.createClient(config.url, config.anonKey);
-        const request = {
-          name: String(formData.get('name') || '').trim(),
-          email: String(formData.get('email') || '').trim(),
-          company: String(formData.get('company') || '').trim() || null,
-          phone: String(formData.get('phone') || '').trim() || null,
-          product_name: String(formData.get('product_name') || '').trim() || null,
-          preferred_city: String(formData.get('preferred_city') || '').trim() || null,
-          preferred_laboratory: String(formData.get('preferred_laboratory') || '').trim(),
-          required_test: String(formData.get('required_test') || '').trim(),
-          department: 'Laboratory Testing',
-          service: String(formData.get('service') || '').trim() || null,
-          standard: String(formData.get('standard') || '').trim() || null,
-          message: String(formData.get('message') || '').trim()
-        };
-        const { error } = await db.from('lab_testing_requests').insert(request);
-        if (error) throw new Error('Database submission failed: ' + error.message);
-        databaseSaved = true;
-      }
-
-      const response = await fetch(inquiryForm.action, {
-        method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' }
-      });
+      const data = new FormData();
+      data.append('_subject', 'Halal Research Web enquiry: ' + PROG_LABELS[currentProgramme]);
+      data.append('_captcha', 'true');
+      data.append('_template', 'table');
+      data.append('programme', PROG_LABELS[currentProgramme]);
+      collectFields().forEach(([name, , value]) => data.append(name, value));
+      const response = await fetch(inquiryForm.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
       const result = await response.json();
-      if (!response.ok || result.success === 'false') {
-        if (databaseSaved) {
-          if (feedback) feedback.textContent = 'Your lab request has been safely recorded in the Halal Research Web dashboard, but the email notification could not be sent. Please also email halalresearchweb@gmail.com if urgent.';
-        } else {
-          throw new Error(result.message || 'Email submission failed');
-        }
-      } else if (feedback) {
-        feedback.textContent = databaseSaved
-          ? 'Thank you. Your laboratory request has been recorded and the Halal Research Web team has been notified.'
-          : 'Thank you. Your enquiry has been submitted successfully. Our team will contact you soon.';
-      }
-
+      if (!response.ok || result.success === 'false') throw new Error(result.message || 'Email submission failed');
+      if (feedback) feedback.textContent = t.ok;
       inquiryForm.reset();
-      updateServices();
-      updateWhatsAppLink();
+      selectProgramme(currentProgramme);
+      applyPlaceholder();
     } catch (error) {
-      if (feedback) {
-        feedback.textContent = isLabRequest && !databaseSaved && /Database submission failed/.test(error.message)
-          ? 'The admin database could not save this request. Please use WhatsApp or email halalresearchweb@gmail.com so the team can receive it.'
-          : 'We could not submit the form. Please use the WhatsApp option or email halalresearchweb@gmail.com directly.';
-      }
+      if (feedback) feedback.textContent = t.err;
     } finally {
-      if (submitButton) {
-        submitButton.disabled = false;
-        submitButton.innerHTML = dept?.value === 'Laboratory Testing'
-          ? 'Submit lab testing request <span>→</span>'
-          : 'Send enquiry <span>→</span>';
-      }
+      if (btn) btn.disabled = false;
     }
   });
-  updateServices();
-  updateWhatsAppLink();
 }
 
 /* Search and filter the laboratory directory on the homepage only. */
@@ -256,14 +231,7 @@ if (inquiryForm) {
   });
 
   document.querySelectorAll('[data-lab-enquiry]').forEach(link => link.addEventListener('click', () => {
-    if (dept) {
-      dept.value = 'Laboratory Testing';
-      updateServices();
-    }
-    const message = document.querySelector('[name="message"]');
-    if (message && !message.value) {
-      message.value = 'I would like help finding a suitable laboratory in Pakistan for product testing. Product / sample: ; Required test / parameter: ; Preferred city: ';
-    }
+    if (window.selectEnquiryProgramme) window.selectEnquiryProgramme('lab');
   }));
 
   filterLabs();
