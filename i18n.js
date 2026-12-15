@@ -757,7 +757,7 @@ function apply(lang){
   btns.forEach(function(b){b.classList.toggle('active',b.dataset.lang===lang);});
   try{localStorage.setItem('hrw-lang',lang);}catch(e){}
 }
-document.addEventListener('DOMContentLoaded',function(){
+function hrwInit(){
   document.querySelectorAll('.lang-switch button').forEach(function(b){
     b.addEventListener('click',function(){apply(b.dataset.lang);});
   });
@@ -770,5 +770,6 @@ document.addEventListener('DOMContentLoaded',function(){
     clearTimeout(timer);
     timer=setTimeout(function(){translateNode(document.body,DICTS[current]);},120);
   }).observe(document.body,{childList:true,subtree:true});
-});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hrwInit);else hrwInit();
 })();

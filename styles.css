@@ -613,3 +613,24 @@ html[dir="rtl"] .footer-grid{direction:ltr}
 html[dir="rtl"] .footer-col{direction:rtl;text-align:right}
 html[dir="rtl"] .footer-brand-col{direction:rtl;text-align:left}
 html[dir="rtl"] .footer-brand-col .social-links{justify-content:flex-start}
+
+/* Urdu professional polish 2026-12-15 */
+html[lang="ur"] .section h2,html[lang="ur"] .intro h2{font-size:clamp(30px,3.4vw,42px);line-height:1.85}
+html[lang="ur"] p,html[lang="ur"] li,html[lang="ur"] small{line-height:2.2}
+html[lang="ur"] .section-heading>p,html[lang="ur"] .intro-grid p{font-size:17.5px;line-height:2.25}
+html[lang="ur"] .service-card p,html[lang="ur"] .lab-card p,html[lang="ur"] .std-card p{font-size:16.5px;line-height:2.25}
+html[lang="ur"] .card-content h3,html[lang="ur"] .lab-card h3,html[lang="ur"] .std-card h3{line-height:1.9}
+html[lang="ur"] .art-caption{padding:10px 16px 12px;line-height:1.9}
+html[lang="ur"] .lab-tags span{padding:8px 14px 10px;line-height:1.9}
+html[lang="ur"] .button,html[lang="ur"] .nav-cta{padding-top:12px;padding-bottom:16px}
+html[dir="rtl"] .text-link{justify-content:flex-start;gap:10px}
+html[dir="rtl"] .lab-card h3{direction:ltr;text-align:left;overflow-wrap:anywhere}
+html[dir="rtl"] .lab-note,html[dir="rtl"] .standards-note{border-left:0;border-right:3px solid #b78a2d}
+html[dir="rtl"] .mission-vision-card{border-right:4px solid #CDA44E}
+html[dir="rtl"] .footer-col h3:after{left:auto;right:0}
+html[dir="rtl"] a[href^="tel:"],html[dir="rtl"] a[href*="wa.me"],html[dir="rtl"] a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate}
+html[lang="ur"] input,html[lang="ur"] select,html[lang="ur"] textarea{line-height:1.9;padding-top:12px;padding-bottom:14px}
+html[dir="rtl"] .enquiry-card,html[dir="rtl"] .contact-side{text-align:right}
+html[lang="ur"] .steps strong{line-height:1.9}
+html[lang="ur"] .footer-col>a{line-height:2.2}
+html[lang="ur"] .lab-note,html[lang="ur"] .standards-note{line-height:2.2;font-size:16.5px}
