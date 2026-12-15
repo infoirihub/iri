@@ -634,3 +634,6 @@ html[dir="rtl"] .enquiry-card,html[dir="rtl"] .contact-side{text-align:right}
 html[lang="ur"] .steps strong{line-height:1.9}
 html[lang="ur"] .footer-col>a{line-height:2.2}
 html[lang="ur"] .lab-note,html[lang="ur"] .standards-note{line-height:2.2;font-size:16.5px}
+
+html[lang="ur"] .section h2,html[lang="ur"] .intro h2{line-height:2.05}
+html[dir="rtl"] .footer-col a[href*="wa.me"]{direction:ltr;unicode-bidi:isolate;display:inline-block}

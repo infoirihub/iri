@@ -729,9 +729,8 @@ function translateNode(node,dict){
       m=key.match(/^Showing (\d+) of (\d+) listed laboratories$/);if(m)out=(current==='ur')?m[2]+' میں سے '+m[1]+' لیبارٹریاں دکھائی جا رہی ہیں':'عرض '+m[1]+' من '+m[2]+' مختبراً مدرجاً';
       m=key.match(/^(\d+) standards shown across (\d+) organisations$/);if(m)out=(current==='ur')?m[2]+' اداروں کے '+m[1]+' معیارات دکھائے جا رہے ہیں':'عرض '+m[1]+' مواصفة عبر '+m[2]+' منظمات';
       m=key.match(/^Showing (\d+) of (\d+) laboratories$/);if(m)out=dict===UR?(m[2]+' میں سے '+m[1]+' لیبارٹریز دکھائی جا رہی ہیں'):('عرض '+m[1]+' من '+m[2]+' مختبراً');}
-    var base=node.__hrwRaw||raw;
-    if(out!==null&&out!==undefined)node.nodeValue=base.replace(trim,out);
-    else node.nodeValue=base.replace(trim,key);
+    var lead=(raw.match(/^\s*/)||[''])[0],trail=(raw.match(/\s*$/)||[''])[0];
+    node.nodeValue=lead+((out!==null&&out!==undefined)?out:key)+trail;
     return;
   }
   if(node.nodeType!==1)return;
