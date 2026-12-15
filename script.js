@@ -163,6 +163,8 @@ if (inquiryForm) {
   const msgBox = document.getElementById('enquiry-message');
   function applyPlaceholder() { if (msgBox) msgBox.placeholder = FORM_T[formLang()].ph; }
   applyPlaceholder();
+  const msgParam = params.get('msg');
+  if (msgBox && msgParam) msgBox.value = msgParam.slice(0, 500);
   document.querySelectorAll('.lang-switch button').forEach(b =>
     b.addEventListener('click', () => setTimeout(() => { applyPlaceholder(); paintEnquiryHeading(); }, 0)));
 
