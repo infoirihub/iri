@@ -654,3 +654,8 @@ html[lang="ur"] .hero-service-strip b{font-size:15px;line-height:1.9}
 .section{padding:56px 6%}
 .section h2,.intro h2{font-size:clamp(26px,7.5vw,34px)}
 }
+
+/* Halal Fatwa nav fit 2026-12-15 */
+.nav>a,.nav .nav-dropbtn{white-space:nowrap}
+@media(max-width:1500px){.nav{gap:20px}}
+@media(max-width:1250px){.nav{gap:14px;font-size:17.5px}}
