@@ -64,7 +64,7 @@ const feedback = document.getElementById('form-feedback');
 const PROG_LABELS = {
   quran: 'Online Quran Institute', research: 'Halal Research', methodology: 'Research Methodology',
   fatwa: 'Halal Fatwa', training: 'Halal Training', certification: 'Halal Certification',
-  lab: 'Laboratory Testing', library: 'Halal Digital Library', digital: 'Digital Innovation',
+  lab: 'Laboratory Testing', library: 'Halal Digital Library', digital: 'Digital Innovation', shariah: 'Shariah Advisory',
   general: 'General Inquiry'
 };
 const DEPT_MAP = {
@@ -72,7 +72,7 @@ const DEPT_MAP = {
   'Research': 'methodology', 'Research Methodology': 'methodology', 'Halal Fatwa': 'fatwa',
   'Halal Training': 'training', 'Training': 'training', 'Certification': 'certification',
   'Halal Certification': 'certification', 'Laboratory Testing': 'lab', 'Lab Testing': 'lab',
-  'Halal Digital Library': 'library', 'Digital Innovation': 'digital', 'General Inquiry': 'general'
+  'Halal Digital Library': 'library', 'Digital Innovation': 'digital', 'Shariah Advisory': 'shariah', 'General Inquiry': 'general'
 };
 const FIELD_LABELS = {
   name: 'Name', country: 'Country', whatsapp: 'WhatsApp', email: 'Email', message: 'Message',
@@ -80,7 +80,7 @@ const FIELD_LABELS = {
   level: 'Level', fatwa_category: 'Question category', training: 'Training', mode: 'Mode',
   product_company: 'Product / company type', standard: 'Standard', test_type: 'Test type',
   product: 'Product', preferred_laboratory: 'Preferred laboratory', library_interest: 'Interested in',
-  book_title: 'Book / title', digital_service: 'Service'
+  book_title: 'Book / title', digital_service: 'Service', business_type: 'Business type', guidance_needed: 'Guidance needed'
 };
 const FORM_T = {
   en: { ph: 'Write your message here', needNameWhats: 'Please write your name and WhatsApp number, then tap Send on WhatsApp.',
@@ -98,8 +98,8 @@ const FORM_T = {
 };
 function formLang() { try { const l = localStorage.getItem('hrw-lang'); return FORM_T[l] ? l : 'en'; } catch (e) { return 'en'; } }
 const PROG_T = {
-  ur: { quran: 'آن لائن قرآن انسٹیٹوٹ', research: 'حلال ریسرچ', methodology: 'ریسرچ میتھڈالوجی', fatwa: 'حلال فتویٰ', training: 'حلال ٹریننگ', certification: 'حلال سرٹیفیکیشن', lab: 'لیبارٹری ٹیسٹنگ', library: 'حلال ڈیجیٹل لائبریری', digital: 'ڈیجیٹل انوویشن', general: 'عام معلومات' },
-  ar: { quran: 'معهد القرآن عبر الإنترنت', research: 'أبحاث الحلال', methodology: 'منهجية البحث', fatwa: 'الفتاوى الحلال', training: 'التدريب الحلال', certification: 'شهادة الحلال', lab: 'الفحص المخبري', library: 'المكتبة الرقمية الحلال', digital: 'الابتكار الرقمي', general: 'استفسار عام' }
+  ur: { quran: 'آن لائن قرآن انسٹیٹوٹ', research: 'حلال ریسرچ', methodology: 'ریسرچ میتھڈالوجی', fatwa: 'حلال فتویٰ', training: 'حلال ٹریننگ', certification: 'حلال سرٹیفیکیشن', lab: 'لیبارٹری ٹیسٹنگ', library: 'حلال ڈیجیٹل لائبریری', digital: 'ڈیجیٹل انوویشن', shariah: 'شریعہ ایڈوائزری', general: 'عام معلومات' },
+  ar: { quran: 'معهد القرآن عبر الإنترنت', research: 'أبحاث الحلال', methodology: 'منهجية البحث', fatwa: 'الفتاوى الحلال', training: 'التدريب الحلال', certification: 'شهادة الحلال', lab: 'الفحص المخبري', library: 'المكتبة الرقمية الحلال', digital: 'الابتكار الرقمي', shariah: 'الاستشارة الشرعية', general: 'استفسار عام' }
 };
 let currentProgramme = 'general';
 function paintEnquiryHeading() {
