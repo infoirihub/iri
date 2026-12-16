@@ -710,3 +710,30 @@ html[dir="rtl"] .prog-chips{flex-direction:row}
 .enquiry-step2.step-reveal{animation:stepReveal .45s ease both}
 @keyframes stepReveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.enquiry-step2.step-reveal{animation:none}}
+
+/* Hero strip seven in one line 2026-12-16 */
+.hero-service-strip{grid-template-columns:repeat(7,1fr);flex-wrap:nowrap;overflow:hidden}
+.hero-service-strip a{min-height:84px;padding:16px 6px;gap:5px;justify-content:center;min-width:0}
+.hero-service-strip span{font-size:clamp(13px,1vw,17px)}
+.hero-service-strip b{font-size:clamp(12.5px,1vw,17px);flex:none;white-space:nowrap;overflow:visible;text-overflow:clip}
+.hero-carousel{padding-bottom:118px}
+.hero-pagination{bottom:104px}
+html[lang="ur"] .hero-service-strip b{font-size:clamp(12.5px,.98vw,16px);line-height:1.9}
+html[lang="ar"] .hero-service-strip b{font-size:clamp(12.5px,1vw,17px);line-height:1.6}
+html[dir="rtl"] .hero-service-strip a{border-right:0;border-left:1px solid #edf1ed}
+html[dir="rtl"] .hero-service-strip a:last-child{border-left:0}
+@media(max-width:900px){
+.hero-service-strip{grid-template-columns:repeat(7,minmax(132px,1fr));overflow-x:auto;overflow-y:hidden}
+.hero-service-strip a{min-height:76px;padding:14px 10px}
+.hero-service-strip b{font-size:15px}
+html[lang="ur"] .hero-service-strip b{font-size:14.5px}
+.hero-carousel{padding-bottom:110px}
+.hero-pagination{bottom:96px}
+}
+@media(max-width:640px){
+.hero-service-strip{grid-template-columns:1fr 1fr;overflow:visible}
+.hero-service-strip a{min-height:64px;padding:14px;gap:10px}
+.hero-service-strip a:last-child{grid-column:1/-1}
+.hero-service-strip b{font-size:15.5px;white-space:normal}
+html[lang="ur"] .hero-service-strip b{font-size:15px}
+}
