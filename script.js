@@ -252,7 +252,7 @@ if (inquiryForm) {
   filterLabs();
 })();
 
-/* Accessible six-service hero carousel: one controller, autoplay and smooth transitions */
+/* Accessible hero carousel: one controller, autoplay and smooth transitions */
 (function () {
   const root = document.querySelector('.hero-carousel');
   if (!root) return;
