@@ -845,3 +845,24 @@ html[dir="rtl"] .pub-brochure{border-left:1px solid #e4eae4;border-right:6px sol
 .books-wide .how-buy,.books-wide .pay-card,.books-wide .pub-brochure{max-width:1180px;margin-left:auto;margin-right:auto}
 .books-wide .how-buy{margin-top:44px}
 @media(max-width:640px){.books-wide{padding:0 4%}.cat-marquee .books-marquee-item{width:104px}}
+
+/* Books pages compact professional polish */
+.books-hero{padding:30px 0 24px}
+.books-hero-grid{max-width:none;padding:0 2.5%}
+.books-hero h1{font-size:clamp(34px,3.4vw,46px);margin:4px 0 8px;letter-spacing:-1px}
+.books-hero p{max-width:920px;margin:0 0 6px;line-height:1.65}
+.books-hero .books-compiled{margin:0}
+.pub-sec{padding:30px 0 56px}
+.book-cats{gap:18px;align-items:stretch}
+.book-cat{height:100%;padding:22px}
+.book-cat h2{min-height:2.5em;display:flex;align-items:flex-start}
+.book-cat>p{margin:12px 0 16px}
+.cat-marquee{margin-top:8px}
+.cat-price{margin-top:auto;margin-bottom:16px}
+.book-cat .button{margin-top:0;justify-content:center}
+.books-heading{margin:0 0 8px;color:#063f34}
+.books-lead{margin:0 0 22px;color:#41564d;line-height:1.65}
+.qaida-grid{align-items:stretch}
+.qaida-grid .book-card{height:100%}
+@media(max-width:1150px){.book-cat h2{min-height:0}}
+@media(max-width:640px){.books-hero{padding:24px 0 20px}.books-hero-grid{padding:0 4%}.pub-sec{padding:24px 0 44px}}
