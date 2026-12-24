@@ -826,3 +826,6 @@ function hrwInit(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hrwInit);else hrwInit();
 })();
+
+Object.assign(UR,{"View Qaida Details":"قاعدے کی تفصیل دیکھیں","View Stories Details":"کہانیوں کی تفصیل دیکھیں"});
+Object.assign(AR,{"View Qaida Details":"عرض تفاصيل القاعدة","View Stories Details":"عرض تفاصيل القصص"});
