@@ -758,6 +758,8 @@ Object.assign(UR,{"Pay with SadaPay":"SadaPay سے ادائیگی کریں","Acc
 Object.assign(AR,{"Pay with SadaPay":"ادفع عبر SadaPay","Account title:":"اسم الحساب:","Account Title":"اسم الحساب","After payment, send the screenshot on WhatsApp at +92 309 3873692 to receive your book.":"بعد الدفع أرسل لقطة الشاشة عبر واتساب ‎+92 309 3873692‎ لاستلام كتابك.","After payment, send the screenshot on WhatsApp at +92 309 3873692 for fees or donation confirmation.":"بعد الدفع أرسل لقطة الشاشة عبر واتساب ‎+92 309 3873692‎ لتأكيد الرسوم أو التبرع.","Copy IBAN":"انسخ IBAN","Copied":"تم النسخ","Send screenshot on WhatsApp":"أرسل لقطة الشاشة عبر واتساب"});
 Object.assign(UR,{"ISLAMIC STORIES FOR CHILDREN": "بچوں کے لیے اسلامی کہانیاں", "View all levels and details": "تمام لیول اور تفصیل دیکھیں", "Payment details are given below in the SadaPay section. After payment, send the screenshot on WhatsApp at +92 309 3873692 to receive your book.": "ادائیگی کی تفصیل نیچے صدا پے سیکشن میں دی گئی ہے۔ ادائیگی کے بعد کتاب حاصل کرنے کے لیے واٹس ایپ نمبر +92 309 3873692 پر اسکرین شاٹ بھیجیں۔"});
 Object.assign(AR,{"ISLAMIC STORIES FOR CHILDREN": "قصص إسلامية للأطفال", "View all levels and details": "عرض جميع المستويات والتفاصيل", "Payment details are given below in the SadaPay section. After payment, send the screenshot on WhatsApp at +92 309 3873692 to receive your book.": "تفاصيل الدفع مذكورة أدناه في قسم SadaPay. بعد الدفع أرسل لقطة الشاشة عبر واتساب ‎+92 309 3873692‎ لاستلام كتابك."});
+Object.assign(UR,{"Download Stories Brochure": "کہانیوں کا بروشر ڈاؤن لوڈ کریں"});
+Object.assign(AR,{"Download Stories Brochure": "تحميل كتيب القصص"});
 var DICTS={ur:UR,ar:AR};
 var originals=new WeakMap();
 function translateNode(node,dict){
