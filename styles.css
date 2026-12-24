@@ -880,3 +880,14 @@ html[dir="rtl"] .pub-brochure{border-left:1px solid #e4eae4;border-right:6px sol
 .books-wide .how-buy{max-width:none;margin:24px 0 0}
 .cat-marquee .books-marquee-item{width:104px}
 @media(max-width:640px){.books-wide,.books-hero-grid{padding:0 4%}.cat-marquee .books-marquee-item{width:96px}}
+
+/* Books boxes half height, compact and equal */
+.book-cat{padding:16px}
+.book-cat h2{font-size:22px;min-height:0;margin:8px 0 2px}
+.cat-marquee{margin-top:6px;padding:6px 0 8px}
+.cat-marquee .books-marquee-item{width:76px}
+.book-cat>p{font-size:15.5px;line-height:1.55;margin:8px 0 12px}
+.cat-price{min-height:0;margin-bottom:12px}
+.cat-price span{padding:7px 6px;font-size:15px;white-space:nowrap}
+.book-cat .button{min-height:44px;padding:10px 16px}
+@media(max-width:640px){.cat-marquee .books-marquee-item{width:84px}}
