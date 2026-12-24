@@ -866,3 +866,10 @@ html[dir="rtl"] .pub-brochure{border-left:1px solid #e4eae4;border-right:6px sol
 .qaida-grid .book-card{height:100%}
 @media(max-width:1150px){.book-cat h2{min-height:0}}
 @media(max-width:640px){.books-hero{padding:24px 0 20px}.books-hero-grid{padding:0 4%}.pub-sec{padding:24px 0 44px}}
+
+/* Books alignment: prices, buttons and How to Buy level with row above */
+.books-wide .how-buy{max-width:none;margin:24px 0 0;padding:28px}
+.cat-price{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:end;min-height:64px}
+.cat-price span{text-align:center;padding:10px 8px}
+.book-cat .button{min-height:52px;align-items:center}
+@media(max-width:640px){.books-wide .how-buy{padding:22px}.cat-price{min-height:0}}
