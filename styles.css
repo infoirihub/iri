@@ -811,11 +811,11 @@ html[dir="rtl"] .pub-brochure{border-left:1px solid #e4eae4;border-right:6px sol
 @media(max-width:560px){.books-grid{grid-template-columns:1fr 1fr;gap:14px}.how-grid{grid-template-columns:1fr}.home-pub-grid{grid-template-columns:1fr}.book-card-body h3{font-size:17px}}
 
 .book-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.book-cat{background:#fff;border:1px solid #e4eae4;border-top:6px solid #CDA44E;border-radius:20px;padding:20px;box-shadow:0 12px 32px rgba(6,63,52,.08);display:flex;flex-direction:column;overflow:hidden}
-.book-cat h2{color:#063f34;font-size:clamp(21px,1.8vw,27px);line-height:1.25;margin:10px 0 4px}
+.book-cat{background:#fff;border:1px solid #e4eae4;border-top:6px solid #CDA44E;border-radius:20px;padding:24px;box-shadow:0 12px 32px rgba(6,63,52,.08);display:flex;flex-direction:column;overflow:hidden}
+.book-cat h2{color:#063f34;font-size:clamp(24px,2vw,32px);line-height:1.25;margin:10px 0 4px}
 .book-cat>p{color:#63746e;font-size:17px;line-height:1.75;margin:14px 0}
 .cat-marquee{margin-top:14px;padding:10px 0 14px}
-.cat-marquee .books-marquee-item{width:82px}
+.cat-marquee .books-marquee-item{width:118px}
 .cat-marquee .books-marquee-group{gap:14px;padding-right:14px}
 .research-marquee .books-marquee-track{animation-duration:58s}
 .cat-price{display:flex;gap:12px;flex-wrap:wrap;margin:2px 0 20px}
@@ -840,3 +840,8 @@ html[dir="rtl"] .pub-brochure{border-left:1px solid #e4eae4;border-right:6px sol
 .qaida-marquee .books-marquee-track{animation-duration:24s}
 .qaida-grid{grid-template-columns:repeat(2,minmax(0,380px));justify-content:center}
 @media(max-width:560px){.qaida-grid{grid-template-columns:1fr}}
+
+.books-wide{max-width:none;padding:0 2.5%}
+.books-wide .how-buy,.books-wide .pay-card,.books-wide .pub-brochure{max-width:1180px;margin-left:auto;margin-right:auto}
+.books-wide .how-buy{margin-top:44px}
+@media(max-width:640px){.books-wide{padding:0 4%}.cat-marquee .books-marquee-item{width:104px}}
